@@ -108,7 +108,7 @@
     <section class="board container" aria-label="Results at a glance">
       <ul class="board-grid" data-sort>
         <li class="tile tone-2" data-topics="bio"><span class="tile-big">1st</span> <span class="tile-note">Bioengineering, Waterloo Engineering Competition 2026</span></li>
-        <li class="tile tone-3" data-topics="bio sw"><span class="tile-big num">95%</span> <span class="tile-note">less atrazine in the river over 2,000 simulated seasons, up from 54%</span></li>
+        <li class="tile tone-3" data-topics="bio sw"><span class="tile-big num">94%</span> <span class="tile-note">of atrazine removed per season by the filter my digital twin manages, over 200 simulated storm seasons</span></li>
         <li class="tile tone-5" data-topics="bio sw"><span class="tile-big num">0/68</span> <span class="tile-note">smooth fists wrongly flagged in the hand checker’s pilot</span></li>
         <li class="tile tone-4" data-topics="sw"><span class="tile-big num">−47%</span> <span class="tile-note">errors with my AI server check on vs off, in an A/B test of 5 real runs each (p = 0.008)</span></li>
       </ul>
@@ -134,13 +134,13 @@
           <dl class="facts">
             <div><dt>Problem</dt><dd>Atrazine from a farm drain reaches a Quebec drinking-water river.</dd></div>
             <div><dt>My part</dt><dd>The Python digital twin and its Monte Carlo model of storms.</dd></div>
-            <div><dt>Result</dt><dd>At WEC, sensor-led control lifted the river drop from 43% to 54%. After the competition I added a surface inlet, biochar and a larger carbon box: 95% over 2,000 simulated seasons.</dd></div>
+            <div><dt>Result</dt><dd>Over 200 simulated storm seasons, five design changes tested one at a time lifted removal at the unit from 83% to 94%, and letting the twin time the cartridge swaps beat a fixed calendar (94% vs 89%).</dd></div>
           </dl>
-          <div class="meters" role="img" aria-label="Drop in river atrazine: 43% on a fixed calendar, 54% with the digital twin, 95% with NEPHRON 2.5. Case goal 90%.">
-            <div class="meter"><span class="meter-label">Fixed calendar</span><span class="meter-track"><span class="meter-fill is-quiet" data-v="43"></span><span class="meter-target" data-v="90"></span></span><span class="meter-val num">43%</span></div>
-            <div class="meter"><span class="meter-label">Digital twin</span><span class="meter-track"><span class="meter-fill is-quiet" data-v="54"></span><span class="meter-target" data-v="90"></span></span><span class="meter-val num">54%</span></div>
-            <div class="meter"><span class="meter-label">NEPHRON 2.5</span><span class="meter-track"><span class="meter-fill" data-v="95"></span><span class="meter-target" data-v="90"></span></span><span class="meter-val num">95%</span></div>
-            <p class="meter-key"><span class="meter-key-tick" aria-hidden="true"></span>90% case goal, met in 97% of simulated seasons</p>
+          <div class="meters" role="img" aria-label="Atrazine removed at the unit per season, median of 200 simulated seasons: 83% for the submitted design with the twin, 89% for the final design on a fixed calendar, 94% for the final design with the twin.">
+            <div class="meter"><span class="meter-label">Submitted, twin</span><span class="meter-track"><span class="meter-fill is-quiet" data-v="83"></span></span><span class="meter-val num">83%</span></div>
+            <div class="meter"><span class="meter-label">Final, calendar</span><span class="meter-track"><span class="meter-fill is-quiet" data-v="89"></span></span><span class="meter-val num">89%</span></div>
+            <div class="meter"><span class="meter-label">Final, twin</span><span class="meter-track"><span class="meter-fill" data-v="94"></span></span><span class="meter-val num">94%</span></div>
+            <p class="meter-key">Removal at the unit, median of 200 seasons. In the river: 47% less atrazine, 67% with buffer strips, because tile drains carry about half of it.</p>
           </div>
           <p class="stack">Python, NumPy, Matplotlib</p>
           <p class="work-links"><a class="text-link" href="https://github.com/Samuel0720-source/Nephron">Code on GitHub</a><a class="text-link" href="NEPHRON_WEC_2026_Report.pdf">Competition report (PDF)</a></p>
@@ -157,10 +157,10 @@
           <ul class="topics"><li class="topic-bio">Bio &amp; medical</li><li class="topic-sw">Software &amp; data</li></ul>
           <dl class="facts">
             <div><dt>Problem</dt><dd>Three hand conditions are hard to describe in a short appointment.</dd></div>
-            <div><dt>My part</dt><dd>A camera app with guided self-tests. I wrote the pass/fail rules before collecting data.</dd></div>
-            <div><dt>Result</dt><dd>0 of 68 smooth fists falsely flagged. Angle limits missed the ±15° target by 0.8°.</dd></div>
+            <div><dt>My part</dt><dd>A camera app with guided self-tests and a Gemini assistant behind urgent-symptom triage and rate limits. I wrote the pass/fail rules before collecting data.</dd></div>
+            <div><dt>Result</dt><dd>0 of 68 smooth fists falsely flagged in a 3-person pilot. On 10,000 held-out simulated patients, a trained XGBoost model caught the blue phase on the darkest skin 100% of the time, against 36% for the rule.</dd></div>
           </dl>
-          <p class="stack">JavaScript, MediaPipe, Chart.js, Python, Gemini API</p>
+          <p class="stack">JavaScript, MediaPipe, Chart.js, Python, XGBoost, Gemini API</p>
           <p class="work-links"><a class="text-link" href="https://finger-color.vercel.app">Try it live</a><a class="text-link" href="https://github.com/Samuel0720-source/finger-color">Code on GitHub</a><a class="text-link" href="reports/Camera_Hand_Symptom_Checker_Pilot_Validation_Report_2026.pdf">Pilot report (PDF)</a></p>
         </div>
       </article>
@@ -195,7 +195,7 @@
           <dl class="facts">
             <div><dt>Problem</dt><dd>A server can fail 30% of requests and still pass its health check.</dd></div>
             <div><dt>My part</dt><dd>Monitoring, 5 load-test scenarios, an AI early-warning model and the three-mode experiment, plus fixes for the two gateway bugs it exposed.</dd></div>
-            <div><dt>Result</dt><dd>The AI flagged that server in about 20 s with 0 false alarms; the health check never did. In an A/B test (5 real runs each) it cut errors from 1.93% to 1.02%, and an A/A check confirmed the test's false-positive rate is 4.2%. The gateway fixes cut wrongly rejected requests from 9.2% to 3.3%.</dd></div>
+            <div><dt>Result</dt><dd>The AI flagged that server in about 20 s with 0 false alarms; the health check never did. In a live A/B test (5 real runs each) it cut errors from 1.93% to 1.02% (p = 0.008), and 10,000 simulated A/A tests confirmed the test's false-positive rate is 4.2%. The gateway fixes cut wrongly rejected requests from 9.2% to 3.3%.</dd></div>
           </dl>
           <p class="stack">Python, Prometheus, Grafana, Locust, Docker, scikit-learn, SciPy</p>
           <p class="work-links"><a class="text-link" href="https://andrewoh077.github.io/Software-project/">Live demo: replay and simulator</a> <a class="text-link" href="https://github.com/AndrewOh077/Software-project/blob/main/docs/technical-report.md">Technical report</a> <a class="text-link" href="https://github.com/AndrewOh077/Software-project">Team repo on GitHub</a></p>
@@ -213,7 +213,7 @@
           <dl class="facts">
             <div><dt>Problem</dt><dd>A couples’ game is only fun if you can’t see your partner’s answer early.</dd></div>
             <div><dt>My part</dt><dd>Website, PWA and Chrome extension from one Next.js codebase, with eight real-time games.</dd></div>
-            <div><dt>Result</dt><dd>Game rules run inside the database, so hidden cards never reach the other browser.</dd></div>
+            <div><dt>Result</dt><dd>Game rules run inside the database (92 secured functions), so hidden cards never reach the other browser; mini golf physics matches in SQL and TypeScript across 270 shots.</dd></div>
           </dl>
           <p class="stack">Next.js, TypeScript, Supabase, WebRTC, Playwright</p>
           <p class="work-links"><a class="text-link" href="https://duri-chrome-starter.vercel.app">Visit Duri</a><a class="text-link" href="https://github.com/Samuel0720-source/duri-chrome-starter">Code on GitHub</a></p>
@@ -290,7 +290,7 @@
         <h2 id="toolkit-title">Toolkit</h2>
       </div>
       <div class="tools" data-sort>
-        <div class="tool-group tone-3" data-topics="bio sw"><h3>Data and ML</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>PyTorch</li><li>MediaPipe</li></ul></div>
+        <div class="tool-group tone-3" data-topics="bio sw"><h3>Data and ML</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>MediaPipe</li></ul></div>
         <div class="tool-group tone-2" data-topics="mech bio"><h3>Hardware and CAD</h3><ul class="chips"><li>Load cells</li><li>IMUs</li><li>3D printing</li><li>SolidWorks</li><li>Fusion 360</li><li>Blender</li><li>KiCad</li></ul></div>
         <div class="tool-group tone-1" data-topics="sw bio mech"><h3>Code</h3><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li></ul></div>
         <div class="tool-group tone-4" data-topics="sw"><h3>Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Flask</li><li>Supabase</li><li>WebRTC</li></ul></div>
