@@ -158,7 +158,7 @@
           <dl class="facts">
             <div><dt>Problem</dt><dd>Three hand conditions are hard to describe in a short appointment.</dd></div>
             <div><dt>My part</dt><dd>A camera app with guided self-tests and a Gemini assistant behind urgent-symptom triage and rate limits. I wrote the pass/fail rules before collecting data.</dd></div>
-            <div><dt>Result</dt><dd>0 of 68 smooth fists falsely flagged in a 3-person pilot. On 10,000 held-out simulated patients, a trained XGBoost model caught the blue phase on the darkest skin 100% of the time, against 36% for the rule.</dd></div>
+            <div><dt>Result</dt><dd>0 of 68 smooth fists falsely flagged in a 3-person pilot. On 10,000 held-out simulated patients, a trained XGBoost model caught the blue phase on the darkest skin 100% of the time, against 36% for the rule. The same 10,000-person run exposed two bugs I fixed: thumb catches went from 85.6% to 96.2% seen, and false color changes in healthy people from 5.5% to 0%.</dd></div>
           </dl>
           <p class="stack">JavaScript, MediaPipe, Chart.js, Python, XGBoost, Gemini API</p>
           <p class="work-links"><a class="text-link" href="https://finger-color.vercel.app">Try it live</a><a class="text-link" href="https://github.com/Samuel0720-source/finger-color">Code on GitHub</a><a class="text-link" href="reports/Camera_Hand_Symptom_Checker_Pilot_Validation_Report_2026.pdf">Pilot report (PDF)</a></p>
@@ -176,7 +176,7 @@
           <dl class="facts">
             <div><dt>Problem</dt><dd>A grip test usually reports one peak number, not the force curve.</dd></div>
             <div><dt>My part</dt><dd>Test software: 5 force-time metrics against published norms, and a bad-trial check.</dd></div>
-            <div><dt>Result</dt><dd>The bad-trial check scored 0.991 macro-F1 against 0.918 for hand-tuned rules, on simulated sessions from 1,000 people.</dd></div>
+            <div><dt>Result</dt><dd>The bad-trial check scored 0.991 macro-F1 against 0.918 for hand-tuned rules, on simulated sessions from 1,000 people. Over 10,000 simulated trials, interpolating the force onset cut rate-of-force error from 5.5% to 2.4%, and a digital twin of the calibration (10,000 virtual sessions) showed weighing the plates cuts check-load error from 4.4% to 0.3%.</dd></div>
           </dl>
           <p class="stack">Python, Flask, Arduino, scikit-learn, SciPy</p>
           <p class="work-links"><a class="text-link" href="https://gripcheck.vercel.app">Try it live</a><a class="text-link" href="https://github.com/nxtkim-1/hand-dynamometer">Team repo on GitHub</a><a class="text-link" href="reports/Grip_Dynamometer_Design_and_Verification_Report_2026.pdf">Design and verification report (PDF)</a></p>
@@ -208,15 +208,15 @@
         </div>
         <div class="work-text">
           <h3>Duri</h3>
-          <p class="work-tag">Personal project</p>
+          <p class="work-tag">Personal project, live on the Chrome Web Store</p>
           <ul class="topics"><li class="topic-sw">Software &amp; data</li></ul>
           <dl class="facts">
             <div><dt>Problem</dt><dd>A couples’ game is only fun if you can’t see your partner’s answer early.</dd></div>
             <div><dt>My part</dt><dd>Website, PWA and Chrome extension from one Next.js codebase, with eight real-time games.</dd></div>
-            <div><dt>Result</dt><dd>Game rules run inside the database (92 secured functions), so hidden cards never reach the other browser; mini golf physics matches in SQL and TypeScript across 270 shots.</dd></div>
+            <div><dt>Result</dt><dd>Published publicly on the Chrome Web Store after Google’s review. Game rules run inside the database (92 secured functions), so hidden cards never reach the other browser; mini golf physics matches in SQL and TypeScript across 270 shots.</dd></div>
           </dl>
           <p class="stack">Next.js, TypeScript, Supabase, WebRTC, Playwright</p>
-          <p class="work-links"><a class="text-link" href="https://duri-chrome-starter.vercel.app">Visit Duri</a><a class="text-link" href="https://github.com/Samuel0720-source/duri-chrome-starter">Code on GitHub</a></p>
+          <p class="work-links"><a class="text-link" href="https://chromewebstore.google.com/detail/dllhkafaljfljgmepejpbkinkcifccak">Get it on the Chrome Web Store</a><a class="text-link" href="https://duri-chrome-starter.vercel.app">Visit Duri</a><a class="text-link" href="https://github.com/Samuel0720-source/duri-chrome-starter">Code on GitHub</a></p>
         </div>
       </article>
 
