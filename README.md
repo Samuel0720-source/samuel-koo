@@ -38,7 +38,7 @@ npx esbuild src/race3d.js --bundle --minify --format=esm --outfile=race3d.js
 ## Rebuild the résumé
 
 ```bash
-cd resume-src && pdflatex -jobname=Samuel_Koo_Resume "\\RequirePackage{lmodern}\\input{Samuel_Koo_Resume.tex}" && mv Samuel_Koo_Resume.pdf ../
+cd resume-src && pdflatex Samuel_Koo_Resume.tex && mv Samuel_Koo_Resume.pdf ../
 ```
 
 ## Deploy

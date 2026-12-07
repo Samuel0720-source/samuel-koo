@@ -77,7 +77,7 @@
     \small{\item{
      \textbf{Programming}{: Python, JavaScript, TypeScript, SQL (PostgreSQL), C++ (Arduino), HTML/CSS} \\
      \textbf{Web}{: React, Next.js, Flask, FastAPI, Vite, Supabase, WebRTC, PWA, Chrome Extensions (MV3), Vercel} \\
-     \textbf{Data \& ML}{: NumPy, pandas, SciPy, scikit-learn, XGBoost, PyTorch, MediaPipe, SimpleITK, Monte Carlo, A/A testing, Bland-Altman} \\
+     \textbf{Data \& ML}{: NumPy, pandas, SciPy, scikit-learn, PyTorch, MediaPipe, SimpleITK, Monte Carlo, Bland-Altman} \\
      \textbf{DevOps \& Testing}{: Docker, Prometheus, Grafana, Locust, GitHub Actions, pytest, Playwright, Git} \\
      \textbf{Hardware \& CAD}{: SolidWorks, Fusion 360, AutoCAD, KiCad, Arduino, HX711 load cells, strain gauges, 3D printing} \\
      \textbf{Languages}{: English, Korean (fluent)}
@@ -89,7 +89,7 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Biotron Design Team Member}{Sep 2026 -- Present}
-      {Exo, Mechanical Sub-team Member}{Waterloo, ON}
+      {Exo, Mechanical Sub-team Leader}{Waterloo, ON}
       \resumeItemListStart
         \resumeItem{Designed the knee \textbf{cycloidal drive} input shaft spacer in \textbf{SolidWorks}: \O 40.00 $\times$ 19.05 mm steel, waterjet-cut and tapped}
         \resumeItem{Modeled the matching \O 155.00 $\times$ 3.18 mm \textbf{6061 aluminum} spacer plate, cut to size on the machine shop's waterjet}
@@ -103,49 +103,51 @@
       \resumeProjectHeading
           {\textbf{NEPHRON: Digital Twin for a Farm-Drain Pesticide Filter} $|$ \emph{Python, NumPy, Matplotlib}}
           \resumeItemListStart
-            \resumeItem{Built the digital twin of a farm-drain atrazine bioreactor: sensor layout, a live season visual, and a Monte Carlo storm model}
-            \resumeItem{Ran 200 storm seasons per design to test 5 upgrades one at a time, lifting season removal from 83\% to 94\% (P10--P90 85--97\%)}
-            \resumeItem{Showed twin-timed cartridge swaps beat a fixed calendar (94\% vs 89\%) and traced the river gap to untreated surface runoff}
+            \resumeItem{Co-designed a gravity-fed \textbf{atrazine} filter (woodchip trench + 3-stage carbon box) on a Quebec drinking-water river}
+            \resumeItem{Built its \textbf{digital twin}: sensor layout plus a 365-day \textbf{Monte Carlo} model of storm flow and carbon saturation}
+            \resumeItem{Across 200 simulated seasons, sensor-driven control lifted pesticide removal from \textbf{67\% to 83\%} vs. a fixed calendar}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{ResiliGuard} $|$ \emph{Python, FastAPI, Prometheus, Grafana, Locust, scikit-learn, Docker}}
+          {\textbf{ResiliGuard: Self-Healing Server Platform} $|$ \emph{Python, FastAPI, Docker, Prometheus, Grafana, Locust, scikit-learn}}
           \resumeItemListStart
-            \resumeItem{Built a self-healing server platform with a FastAPI gateway, a Python controller, Prometheus metrics, and Grafana}
-            \resumeItem{Implemented per-server AIMD concurrency limits over token-bucket rate limiting, cutting spike p99 from 2.2s to 0.74s}
-            \resumeItem{Integrated an Isolation Forest early-warning service that alerts the controller over REST but never restarts servers itself}
-            \resumeItem{Diagnosed a failover bug by replaying chaos logs, tracing 503s to a weighted pool that retried the same dead server}
-            \resumeItem{Ran a live A/B test of the AI over 10 runs on the real stack, observing errors drop from 1.2\% to 0.4\%}
-            \resumeItem{Simulated 10K A/A tests in Python to validate the Welch t-test, observing a 4.2\% false-positive rate at $\alpha = 0.05$}
+            \resumeItem{Co-built a platform of a \textbf{FastAPI} gateway, 3 app servers and a controller that isolates, restarts and re-admits failed servers}
+            \resumeItem{Controller flags a crash after 3 missed 1-s checks, ramps traffic back 10/25/50/100\%, quarantines after 3 failed restarts}
+            \resumeItem{Gateway: weighted round robin with failover, priority-aware token-bucket rate limiting and an \textbf{AIMD} concurrency limit}
+            \resumeItem{Built \textbf{Prometheus/Grafana} monitoring (18 queries), 4 Locust fault scenarios and an MTTR tool on the incident log}
+            \resumeItem{3-mode experiment (none / rules / rules + AI): user-facing errors \textbf{3.3\% $\rightarrow$ 0.6\%}; spike p99 latency 2.2 s $\rightarrow$ 0.92 s}
+            \resumeItem{\textbf{Isolation Forest} warning caught a ``healthy'' server failing 30\% of requests in 20 s, 0 false alarms; health checks never did}
+            \resumeItem{Traced 9\% of requests rejected during a one-server fault to AIMD halving its limit per failure; proposed a windowed decrease}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Camera Hand-Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Chart.js, Gemini API}}
+          {\textbf{Camera Hand-Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Chart.js, Python, Gemini API}}
           \resumeItemListStart
-            \resumeItem{Built a browser app that screens Raynaud's, trigger finger, and carpal tunnel from a phone camera with MediaPipe}
-            \resumeItem{Integrated Gemini through a Vercel function with regex urgent-symptom triage, per-user rate limits, and an action allowlist}
-            \resumeItem{Engineered a CIELAB color pipeline referencing each fingertip to the palm, benchmarked at 280K frames/sec on one core}
-            \resumeItem{Trained an XGBoost blue-phase detector on 10K simulated patients, lifting Fitzpatrick VI recall from 36\% to 100\%}
-            \resumeItem{Validated finger-bend angles against a goniometer in a 3-person pilot (32 pairs), finding a +0.5\textdegree{} mean bias}
-            \resumeItem{Wrote 94 unit tests and a Playwright E2E suite that drives the app with synthetic hand videos and checks the PDF report}
+            \resumeItem{Built a browser app that triages Raynaud's, trigger finger and carpal tunnel on clinical criteria into 5 care levels + PDF}
+            \resumeItem{Color pipeline on 21-landmark hand tracking: sRGB $\rightarrow$ \textbf{CIELAB}, each finger referenced to the palm in-frame}
+            \resumeItem{Joint-angle catch detector matched \textbf{19/20} synthetic event counts at 15--60 fps, 0 false flags; the 15 fps miss set a 25 fps gate}
+            \resumeItem{Fixed pass/fail rules before collecting data; 3-person pilot (32 goniometer pairs): \textbf{+0.5\textdegree{} bias}, 0 of 68 smooth fists falsely flagged}
+            \resumeItem{50-user simulation (Fitzpatrick I--VI, 4 lighting levels) exposed \textbf{5 safety issues}; carpal tunnel under-triage cut 8 $\rightarrow$ 3}
+            \resumeItem{Traced false color changes in dim light to $\Delta$E 5.0--7.4 noise near the 6 threshold; a noise gate cut them 4/16 $\rightarrow$ 0/16}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, Onshape}}
           \resumeItemListStart
-            \resumeItem{Built a 3D-printed grip dynamometer with a 100 kg load cell, HX711, Arduino Nano, and a Flask app with Web Serial input}
-            \resumeItem{Designed a traceable signal path: measured sample rates, zero-phase filtering, and the raw samples saved behind every metric}
-            \resumeItem{Trained a person-relative Random Forest fault classifier, reaching 0.991 macro-F1 vs 0.918 for rules on person-split sessions}
-            \resumeItem{Reported RFD as n/a below 40 Hz instead of guessing from too few samples, and covered the pipeline with 179 pytest tests}
+            \resumeItem{Built a handheld dynamometer (100 kg load cell, 24-bit HX711, Arduino Nano) streaming force to a Flask web app}
+            \resumeItem{Modeled the v3 split barrel handle in \textbf{Onshape}; a 3 mm seam forces every squeeze through the load cell}
+            \resumeItem{Runs a 3-trial ASHT-style protocol and scores 5 force-time metrics (peak, RFD, fatigue) against Dodds 2014 norms}
+            \resumeItem{Monte Carlo (300 trials): a 4th-order Butterworth cut RFD error SD \textbf{66.6 $\rightarrow$ 22.4 N/s}; a moving average biased it +81 N/s}
+            \resumeItem{Random Forest fault classifier (4 classes): \textbf{0.99 macro-F1} vs. 0.92 for hand-tuned rules on 500 held-out synthetic curves}
+            \resumeItem{Traced a flat live graph on hardware to clipped negative readings; added a sensor self-check and auto-rejection of flipped data}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Duri: Real-Time Couple App (Live on Chrome Web Store)} $|$ \emph{Next.js, TypeScript, Supabase, WebRTC, Playwright}}
+          {\textbf{Duri: Real-Time Couple Web App} $|$ \emph{Next.js, TypeScript, Supabase, WebRTC, Playwright}}
           \resumeItemListStart
-            \resumeItem{Launched publicly on the \textbf{Chrome Web Store} after Google's review; one codebase ships the extension, web app and PWA}
-            \resumeItem{Built a couple app with chat, WebRTC calls, synced video, and 8 real-time games on Next.js, Supabase, and Chrome MV3}
-            \resumeItem{Enforced game rules in Postgres with RLS and 92 SECURITY DEFINER functions so hidden state never reaches the client}
-            \resumeItem{Kept mini golf in sync by running one physics model in both PL/pgSQL and TypeScript, verified identical across 270 shots}
+            \resumeItem{Shipped chat, calls, a shared album, synced video and 8 real-time games as a website, \textbf{PWA} and Chrome extension}
+            \resumeItem{Moved all game rules into Postgres (\textbf{row-level security}, 88 secured functions) so hidden game state never reaches the client}
+            \resumeItem{Cut popup load from \textbf{$\sim$0.6 s to $\sim$0.3 s} by verifying JWTs locally; 106 unit, database and browser tests run on every push}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
