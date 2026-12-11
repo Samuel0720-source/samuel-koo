@@ -71,19 +71,6 @@
     \faGithub\ \href{https://github.com/Samuel0720-source}{\underline{GitHub}}
 \end{center}
 
-%-----------TECHNICAL SKILLS-----------
-\section{Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Programming}{: Python, JavaScript, TypeScript, SQL (PostgreSQL), C++ (Arduino), HTML/CSS} \\
-     \textbf{Web}{: React, Next.js, Flask, FastAPI, Vite, Supabase, WebRTC, PWA, Chrome Extensions (MV3), Vercel} \\
-     \textbf{Data \& ML}{: Excel, NumPy, pandas, SciPy, scikit-learn, PyTorch, MediaPipe, SimpleITK, Monte Carlo, Bland-Altman} \\
-     \textbf{DevOps \& Testing}{: Docker, Prometheus, Grafana, Locust, GitHub Actions, pytest, Playwright, Git} \\
-     \textbf{Hardware \& CAD}{: SolidWorks, Fusion 360, AutoCAD, KiCad, Arduino, HX711 load cells, strain gauges, 3D printing} \\
-     \textbf{Languages}{: English, Korean (fluent)}
-    }}
- \end{itemize}
-
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
@@ -110,45 +97,57 @@
       \resumeProjectHeading
           {\textbf{NEPHRON: Digital Twin for a Farm-Drain Pesticide Filter} $|$ \emph{Python, NumPy, Matplotlib}}
           \resumeItemListStart
+            \resumeItem{Across 200 simulated seasons, twin-timed filter swaps reached \textbf{94\%} pesticide removal vs. \textbf{89\%} on a fixed calendar}
             \resumeItem{Co-designed a gravity-fed \textbf{atrazine} filter (woodchip trench + 3-stage carbon box) on a Quebec drinking-water river}
             \resumeItem{Built its \textbf{digital twin}: sensor layout plus a 365-day \textbf{Monte Carlo} model of storm flow and carbon saturation}
-            \resumeItem{Across 200 simulated seasons, twin-timed filter swaps reached \textbf{94\%} pesticide removal vs. \textbf{89\%} on a fixed calendar}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{ResiliGuard: Self-Healing Server Platform} $|$ \emph{Python, FastAPI, Docker, Prometheus, Grafana, Locust, scikit-learn}}
           \resumeItemListStart
-            \resumeItem{Co-built a platform of a \textbf{FastAPI} gateway, 3 app servers and a controller that isolates, restarts and re-admits failed servers}
-            \resumeItem{Controller flags a crash after 3 missed 1-s checks, ramps traffic back 10/25/50/100\%, quarantines after 3 failed restarts}
-            \resumeItem{Gateway: weighted round robin with failover, priority-aware token-bucket rate limiting and an \textbf{AIMD} concurrency limit}
-            \resumeItem{Built \textbf{Prometheus/Grafana} monitoring (18 queries), 4 Locust fault scenarios and an MTTR tool on the incident log}
             \resumeItem{3-mode experiment (none / rules / rules + AI): user-facing errors \textbf{3.3\% $\rightarrow$ 0.6\%}; spike p99 latency 2.2 s $\rightarrow$ 0.92 s}
             \resumeItem{\textbf{Isolation Forest} warning caught a ``healthy'' server failing 30\% of requests in 20 s, 0 false alarms; health checks never did}
-            \resumeItem{Traced 9\% of requests rejected during a one-server fault to AIMD halving its limit per failure; proposed a windowed decrease}
+            \resumeItem{Validated the Welch t-test with \textbf{10,000} simulated A/A tests (n = 10,000): \textbf{4.2\%} false-positive rate at $\alpha = 0.05$}
+            \resumeItem{Co-built a platform of a \textbf{FastAPI} gateway, 3 app servers and a controller that isolates, restarts and re-admits failed servers}
+            \resumeItem{Gateway: weighted round robin with failover, priority-aware token-bucket rate limiting and an \textbf{AIMD} concurrency limit}
+            \resumeItem{Built \textbf{Prometheus/Grafana} monitoring (18 queries), 4 Locust fault scenarios and an MTTR tool on the incident log}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Camera Hand-Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Chart.js, Python, Gemini API}}
+          {\textbf{Camera Hand-Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Gemini API}}
           \resumeItemListStart
+            \resumeItem{Simulated \textbf{10,000} people (n = 10,000): \textbf{96.2\%} trigger-finger detection, \textbf{0 of 3,200} false color changes in healthy hands}
+            \resumeItem{\textbf{XGBoost} blue-phase detector lifted detection on the darkest skin (Fitzpatrick VI) from \textbf{36\% to 100\%} in simulation}
+            \resumeItem{3-person pilot (32 goniometer pairs): \textbf{+0.5\textdegree{} bias}, 0 of 68 smooth fists falsely flagged; pass/fail rules fixed in advance}
             \resumeItem{Built a browser app that triages Raynaud's, trigger finger and carpal tunnel on clinical criteria into 5 care levels + PDF}
             \resumeItem{Color pipeline on 21-landmark hand tracking: sRGB $\rightarrow$ \textbf{CIELAB}, each finger referenced to the palm in-frame}
-            \resumeItem{Joint-angle catch detector matched \textbf{19/20} synthetic event counts at 15--60 fps, 0 false flags; the 15 fps miss set a 25 fps gate}
-            \resumeItem{Fixed pass/fail rules before collecting data; 3-person pilot (32 goniometer pairs): \textbf{+0.5\textdegree{} bias}, 0 of 68 smooth fists falsely flagged}
-            \resumeItem{50-user simulation (Fitzpatrick I--VI, 4 lighting levels) exposed \textbf{5 safety issues}; carpal tunnel under-triage cut 8 $\rightarrow$ 3}
             \resumeItem{Traced false color changes in dim light to $\Delta$E 5.0--7.4 noise near the 6 threshold; a noise gate cut them 4/16 $\rightarrow$ 0/16}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, Onshape}}
           \resumeItemListStart
+            \resumeItem{Monte Carlo (300 trials): a 4th-order Butterworth cut RFD error SD \textbf{66.6 $\rightarrow$ 22.4 N/s}; a moving average biased it +81 N/s}
+            \resumeItem{Random Forest fault classifier (4 classes): \textbf{0.99 macro-F1} vs. 0.92 for hand-tuned rules on 500 held-out synthetic curves}
             \resumeItem{Built a handheld dynamometer (100 kg load cell, 24-bit HX711, Arduino Nano) streaming force to a Flask web app}
             \resumeItem{Modeled the v3 split barrel handle in \textbf{Onshape}; a 3 mm seam forces every squeeze through the load cell}
             \resumeItem{Runs a 3-trial ASHT-style protocol and scores 5 force-time metrics (peak, RFD, fatigue) against Dodds 2014 norms}
-            \resumeItem{Monte Carlo (300 trials): a 4th-order Butterworth cut RFD error SD \textbf{66.6 $\rightarrow$ 22.4 N/s}; a moving average biased it +81 N/s}
-            \resumeItem{Random Forest fault classifier (4 classes): \textbf{0.99 macro-F1} vs. 0.92 for hand-tuned rules on 500 held-out synthetic curves}
             \resumeItem{Traced a flat live graph on hardware to clipped negative readings; added a sensor self-check and auto-rejection of flipped data}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming}{: Python, JavaScript, TypeScript, SQL (PostgreSQL), C++ (Arduino), HTML/CSS} \\
+     \textbf{Web}{: React, Next.js, Flask, FastAPI, Vite, Supabase, WebRTC, PWA, Chrome Extensions (MV3), Vercel} \\
+     \textbf{Data \& ML}{: Excel, NumPy, pandas, SciPy, scikit-learn, PyTorch, MediaPipe, SimpleITK, Monte Carlo, Bland-Altman} \\
+     \textbf{DevOps \& Testing}{: Docker, Prometheus, Grafana, Locust, GitHub Actions, pytest, Playwright, Git} \\
+     \textbf{Hardware \& CAD}{: SolidWorks, Fusion 360, AutoCAD, KiCad, Arduino, HX711 load cells, strain gauges, 3D printing} \\
+     \textbf{Languages}{: English, Korean (fluent)}
+    }}
+ \end{itemize}
 
 %-----------AWARDS-----------
 \section{Awards}
