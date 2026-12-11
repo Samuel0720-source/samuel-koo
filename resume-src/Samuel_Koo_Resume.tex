@@ -77,7 +77,7 @@
     \small{\item{
      \textbf{Programming}{: Python, JavaScript, TypeScript, SQL (PostgreSQL), C++ (Arduino), HTML/CSS} \\
      \textbf{Web}{: React, Next.js, Flask, FastAPI, Vite, Supabase, WebRTC, PWA, Chrome Extensions (MV3), Vercel} \\
-     \textbf{Data \& ML}{: NumPy, pandas, SciPy, scikit-learn, PyTorch, MediaPipe, SimpleITK, Monte Carlo, Bland-Altman} \\
+     \textbf{Data \& ML}{: Excel, NumPy, pandas, SciPy, scikit-learn, PyTorch, MediaPipe, SimpleITK, Monte Carlo, Bland-Altman} \\
      \textbf{DevOps \& Testing}{: Docker, Prometheus, Grafana, Locust, GitHub Actions, pytest, Playwright, Git} \\
      \textbf{Hardware \& CAD}{: SolidWorks, Fusion 360, AutoCAD, KiCad, Arduino, HX711 load cells, strain gauges, 3D printing} \\
      \textbf{Languages}{: English, Korean (fluent)}
@@ -87,6 +87,13 @@
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
+    \resumeSubheading
+      {PhotoMedicine Labs Research Volunteer}{Oct 2026 -- Present}
+      {University of Waterloo, Prof. Parsin Haji Reza}{Waterloo, ON}
+      \resumeItemListStart
+        \resumeItem{Learning \textbf{optical image analysis} on PARS images: measuring signal intensity and segmenting tissue structures using Python}
+        \resumeItem{Training in \textbf{laser beam characterization}: optical power meter and beam profiler checks of beam power, spot size and fluence}
+      \resumeItemListEnd
     \resumeSubheading
       {Biotron Design Team Member}{Sep 2026 -- Present}
       {Exo, Mechanical Sub-team Leader}{Waterloo, ON}
@@ -105,7 +112,7 @@
           \resumeItemListStart
             \resumeItem{Co-designed a gravity-fed \textbf{atrazine} filter (woodchip trench + 3-stage carbon box) on a Quebec drinking-water river}
             \resumeItem{Built its \textbf{digital twin}: sensor layout plus a 365-day \textbf{Monte Carlo} model of storm flow and carbon saturation}
-            \resumeItem{Across 200 simulated seasons, sensor-driven control lifted pesticide removal from \textbf{67\% to 83\%} vs. a fixed calendar}
+            \resumeItem{Across 200 simulated seasons, twin-timed filter swaps reached \textbf{94\%} pesticide removal vs. \textbf{89\%} on a fixed calendar}
           \resumeItemListEnd
 
       \resumeProjectHeading
@@ -140,14 +147,6 @@
             \resumeItem{Monte Carlo (300 trials): a 4th-order Butterworth cut RFD error SD \textbf{66.6 $\rightarrow$ 22.4 N/s}; a moving average biased it +81 N/s}
             \resumeItem{Random Forest fault classifier (4 classes): \textbf{0.99 macro-F1} vs. 0.92 for hand-tuned rules on 500 held-out synthetic curves}
             \resumeItem{Traced a flat live graph on hardware to clipped negative readings; added a sensor self-check and auto-rejection of flipped data}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Duri: Real-Time Couple Web App} $|$ \emph{Next.js, TypeScript, Supabase, WebRTC, Playwright}}
-          \resumeItemListStart
-            \resumeItem{Shipped chat, calls, a shared album, synced video and 8 real-time games as a website, \textbf{PWA} and Chrome extension}
-            \resumeItem{Moved all game rules into Postgres (\textbf{row-level security}, 88 secured functions) so hidden game state never reaches the client}
-            \resumeItem{Cut popup load from \textbf{$\sim$0.6 s to $\sim$0.3 s} by verifying JWTs locally; 106 unit, database and browser tests run on every push}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
