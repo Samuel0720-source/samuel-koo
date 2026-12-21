@@ -65,7 +65,7 @@
     \textbf{\Huge \scshape Samuel Koo} \\ \vspace{3pt}
     \small
     \faPhone\ 604-727-3543 $|$
-    \faEnvelope\ \href{mailto:samuelkoo0720@gmail.com}{samuelkoo0720@gmail.com} $|$
+    \faEnvelope\ \href{mailto:s2koo@uwaterloo.ca}{s2koo@uwaterloo.ca} $|$
     \faLinkedin\ \href{https://www.linkedin.com/in/samuel-koo-9a80b2435/}{\underline{LinkedIn}} $|$
     \faGlobe\ \href{https://samuel-koo.vercel.app}{\underline{Portfolio}} $|$
     \faGithub\ \href{https://github.com/Samuel0720-source}{\underline{GitHub}}
@@ -99,69 +99,60 @@
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
-    \resumeSubheading
+\resumeSubheading
       {PhotoMedicine Labs Undergraduate Researcher}{Oct 2026 -- Present}
       {University of Waterloo, Prof. Parsin Haji Reza}{Waterloo, ON}
       \resumeItemListStart
-        \resumeItem{Learning \textbf{optical image analysis} on PARS images: measuring signal intensity and segmenting tissue structures using Python}
-        \resumeItem{Training in \textbf{laser beam characterization}: optical power meter and beam profiler checks of beam power, spot size and fluence}
+\resumeItem{Learning \textbf{optical image analysis} on PARS images: measuring signal intensity and segmenting tissue structures using Python}
+\resumeItem{Training in \textbf{laser beam characterization}: optical power meter and beam profiler checks of beam power, spot size and fluence}
       \resumeItemListEnd
-    \resumeSubheading
+\resumeSubheading
       {Biotron Design Team Member}{Sep 2026 -- Present}
       {Exo, Mechanical Sub-team Member}{Waterloo, ON}
       \resumeItemListStart
-        \resumeItem{Designed the knee \textbf{cycloidal drive} input shaft spacer in \textbf{SolidWorks}: \O 40.00 $\times$ 19.05 mm steel, waterjet-cut and tapped}
-        \resumeItem{Modeled the matching \O 155.00 $\times$ 3.18 mm \textbf{6061 aluminum} spacer plate, cut to size on the machine shop's waterjet}
-        \resumeItem{Wrote each part's \textbf{manufacturing and workholding plan}: stock form, process order, and clamping for tapping}
+\resumeItem{Designed the knee \textbf{cycloidal drive} input shaft spacer in \textbf{SolidWorks}: \O 40.00 $\times$ 19.05 mm steel, waterjet-cut and tapped}
+\resumeItem{Modeled the matching \O 155.00 $\times$ 3.18 mm \textbf{6061 aluminum} spacer plate, cut to size on the machine shop's waterjet}
+\resumeItem{Wrote each part's \textbf{manufacturing and workholding plan}: stock form, process order, and clamping for tapping}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------
 \section{Projects}
-    \resumeSubHeadingListStart
-      \resumeProjectHeading
-          {\textbf{NEPHRON: Digital Twin for a Farm-Drain Pesticide Filter} $|$ \emph{Python, NumPy, Matplotlib}}
-          \resumeItemListStart
-            \resumeItem{Across 200 simulated seasons, twin-timed filter swaps reached \textbf{94\%} pesticide removal vs. \textbf{89\%} on a fixed calendar}
-            \resumeItem{Co-designed a gravity-fed \textbf{atrazine} filter (woodchip trench + 3-stage carbon box) on a Quebec drinking-water river}
-            \resumeItem{Built its \textbf{digital twin}: sensor layout plus a 365-day \textbf{Monte Carlo} model of storm flow and carbon saturation}
-          \resumeItemListEnd
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{NEPHRON: Digital Twin for a Farm-Drain Pesticide Filter} $|$ \emph{Python, NumPy, Matplotlib}}
+\resumeItemListStart
+\resumeItem{Co-designed a gravity-fed atrazine filter, a woodchip trench and \textbf{3-stage} carbon box, for a Quebec drinking-water river}
+\resumeItem{Modeled a digital twin as a \textbf{183-day} Monte Carlo of storm flow and carbon saturation that stores water ahead of storms}
+\resumeItem{Timed carbon swaps from the twin's saturation estimate, raising removal from 89\% to \textbf{94\%} over 200 storm seasons}
+\resumeItem{Estimated a \textbf{47\%} cut in river atrazine load, or 67\% with buffer strips, at about CAD 750 per hectare per year}
+\resumeItemListEnd
+\resumeProjectHeading
+{\textbf{ResiliGuard: Self-Healing Server Platform} $|$ \emph{Python, FastAPI, Docker, Prometheus, Grafana, Locust, scikit-learn}}
+\resumeItemListStart
+\resumeItem{Co-built a recovery controller for 3 FastAPI servers that cut user-facing errors \textbf{3.3\% $\rightarrow$ 0.6\%} and p99 latency 2.2 s $\rightarrow$ 0.92 s}
+\resumeItem{Trained an Isolation Forest on Prometheus error and latency metrics that flagged a server silently failing 30\% of requests in \textbf{20 s}}
+\resumeItem{Ran a 10-run live A/B test under Locust load showing the ML warning alone halved errors at permutation \textbf{p = 0.008}}
+\resumeItem{Set up \textbf{18} Prometheus and Grafana queries and 4 Locust fault scenarios that time detection and recovery for every incident}
+\resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Camera Hand-Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Gemini API}}
+\resumeItemListStart
+\resumeItem{Developed a phone-camera web app that screens for trigger finger, Raynaud's and carpal tunnel and sorts users into \textbf{5} care levels}
+\resumeItem{Detected \textbf{96.2\%} of trigger finger cases across 10k simulated people with zero false color alarms in 3.2k healthy hands}
+\resumeItem{Fit XGBoost on CIELAB color features, raising blue-phase detection on the darkest skin type from 36\% to \textbf{100\%}}
+\resumeItem{Piloted the app on three people against a goniometer, measuring \textbf{+0.5\textdegree{}} angle bias and cutting thumb false catches from 6 to 2}
+\resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, Onshape}}
+\resumeItemListStart
+\resumeItem{Designed a split handle in Onshape whose 3 mm seam routes every squeeze through a \textbf{100 kg} load cell and HX711 amplifier}
+\resumeItem{Streamed Arduino samples to a Flask app that computes peak force, RFD and fatigue, withholding RFD below \textbf{40 Hz}}
+\resumeItem{Swapped a moving average for a zero-phase Butterworth filter, cutting RFD error spread \textbf{66.6 $\rightarrow$ 22.4 N/s} over 300 trials}
+\resumeItem{Built a Random Forest that flags bad trials at \textbf{0.99} macro-F1 against 0.92 for hand-tuned checks on 500 held-out curves}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
 
-      \resumeProjectHeading
-          {\textbf{ResiliGuard: Self-Healing Server Platform} $|$ \emph{Python, FastAPI, Docker, Prometheus, Grafana, Locust, scikit-learn}}
-          \resumeItemListStart
-            \resumeItem{3-mode experiment (none / rules / rules + AI): user-facing errors \textbf{3.3\% $\rightarrow$ 0.6\%}; spike p99 latency 2.2 s $\rightarrow$ 0.92 s}
-            \resumeItem{\textbf{Isolation Forest} warning caught a ``healthy'' server failing 30\% of requests in 20 s, 0 false alarms; health checks never did}
-            \resumeItem{Validated the Welch t-test with \textbf{10,000} simulated A/A tests (n = 10,000): \textbf{2.4\%} false-positive rate at $\alpha = 0.05$}
-            \resumeItem{Co-built a platform of a \textbf{FastAPI} gateway, 3 app servers and a controller that isolates, restarts and re-admits failed servers}
-            \resumeItem{Gateway: weighted round robin with failover, priority-aware token-bucket rate limiting and an \textbf{AIMD} concurrency limit}
-            \resumeItem{Built \textbf{Prometheus/Grafana} monitoring (18 queries), 4 Locust fault scenarios and an MTTR tool on the incident log}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Camera Hand-Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Gemini API}}
-          \resumeItemListStart
-            \resumeItem{Simulated \textbf{10,000} people (n = 10,000): \textbf{96.2\%} trigger-finger detection, \textbf{0 of 3,200} false color changes in healthy hands}
-            \resumeItem{\textbf{XGBoost} blue-phase detector lifted detection on the darkest skin (Fitzpatrick VI) from \textbf{36\% to 100\%} in simulation}
-            \resumeItem{3-person pilot (32 goniometer pairs): \textbf{+0.5\textdegree{} bias}, 0 of 68 smooth fists falsely flagged; pass/fail rules fixed in advance}
-            \resumeItem{Built a browser app that triages Raynaud's, trigger finger and carpal tunnel on clinical criteria into 5 care levels + PDF}
-            \resumeItem{Color pipeline on 21-landmark hand tracking: sRGB $\rightarrow$ \textbf{CIELAB}, each finger referenced to the palm in-frame}
-            \resumeItem{Traced false color changes in dim light to $\Delta$E 5.0--7.4 noise near the 6 threshold; a noise gate cut them 4/16 $\rightarrow$ 0/16}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, Onshape}}
-          \resumeItemListStart
-            \resumeItem{Monte Carlo (300 trials): a 4th-order Butterworth cut RFD error SD \textbf{66.6 $\rightarrow$ 22.4 N/s}; a moving average biased it +81 N/s}
-            \resumeItem{Random Forest fault classifier (4 classes): \textbf{0.99 macro-F1} vs. 0.92 for hand-tuned rules on 500 held-out synthetic curves}
-            \resumeItem{Built a handheld dynamometer (100 kg load cell, 24-bit HX711, Arduino Nano) streaming force to a Flask web app}
-            \resumeItem{Modeled the v3 split barrel handle in \textbf{Onshape}; a 3 mm seam forces every squeeze through the load cell}
-            \resumeItem{Runs a 3-trial ASHT-style protocol and scores 5 force-time metrics (peak, RFD, fatigue) against Dodds 2014 norms}
-            \resumeItem{Traced a flat live graph on hardware to clipped negative readings; added a sensor self-check and auto-rejection of flipped data}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
-
-%-----------AWARDS-----------
 \section{Awards}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
