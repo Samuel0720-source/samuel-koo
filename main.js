@@ -189,7 +189,9 @@ if (lensBar) {
   const setLens = (lens, announce) => {
     document.documentElement.dataset.lens = lens;
     lensBar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === lens)));
-    document.querySelectorAll('.lead[data-for]').forEach((p) => { p.hidden = p.dataset.for !== lens; });
+    document.querySelectorAll('[data-for], [data-except]').forEach((el) => {
+      el.hidden = el.dataset.for ? el.dataset.for !== lens : el.dataset.except === lens;
+    });
     for (const [ul, items] of lists) {
       ul.append(...items.map((el, i) => [el, rank(el, lens), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([el]) => el));
     }
