@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Koo | Biomedical Engineering, Waterloo</title>
-  <meta name="description" content="Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo, seeking a Summer 2027 co-op in data, software or medical devices. Five projects, each with its test result.">
+  <meta name="description" content="Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo, seeking a Summer 2027 co-op in data, software or medical devices. Projects include ClearCart product search, a hand-symptom checker and a water treatment simulation.">
   <meta property="og:title" content="Samuel Koo · Biomedical Engineering, Waterloo">
   <meta property="og:description" content="I build medical and data tools, then test them. WEC 2026 Bioengineering winner, looking for a Summer 2027 co-op.">
   <meta property="og:image" content="https://samuel-koo.vercel.app/images/og-card.png">
@@ -54,7 +54,7 @@
       <div class="hero-copy">
         <h1 id="hero-title">I build medical and data tools, then&nbsp;test&nbsp;them.</h1>
         <p class="lead" data-for="bio">Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo.</p>
-        <p class="lead" data-for="sw" hidden>Samuel Koo, Waterloo BME. I write the software that tests things.</p>
+        <p class="lead" data-for="sw" hidden>Samuel Koo, Waterloo BME. I build search and data tools, then measure where they fail.</p>
         <p class="lead" data-for="mech" hidden>Samuel Koo, Waterloo BME, on the Biotron mechanical sub-team.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">See the projects</a>
@@ -107,10 +107,11 @@
 
     <section class="board container" aria-label="Results at a glance">
       <ul class="board-grid" data-sort>
-        <li class="tile tone-2" data-topics="bio"><span class="tile-big">1st</span> <span class="tile-note">Bioengineering, Waterloo Engineering Competition 2026</span></li>
+        <li class="tile tone-2" data-topics="bio" data-except="sw"><span class="tile-big">1st</span> <span class="tile-note">Bioengineering, Waterloo Engineering Competition 2026</span></li>
         <li class="tile tone-3" data-topics="bio sw"><span class="tile-big num">94%</span> <span class="tile-note">of atrazine removed per season by the filter my digital twin manages, over 200 simulated storm seasons</span></li>
         <li class="tile tone-5" data-topics="bio sw"><span class="tile-big num">0/68</span> <span class="tile-note">smooth fists wrongly flagged in the hand checker’s pilot</span></li>
         <li class="tile tone-4" data-topics="sw"><span class="tile-big num">−47%</span> <span class="tile-note">errors with my AI server check on vs off, in an A/B test of 5 real runs each (p = 0.008)</span></li>
+        <li class="tile tone-1" data-topics="sw" data-for="sw" hidden><span class="tile-big num">45 → 0</span> <span class="tile-note">budget violations with <a href="#clearcart">ClearCart</a> across 190 results from 19 synthetic searches</span></li>
       </ul>
     </section>
 
@@ -147,7 +148,7 @@
         </div>
       </article>
 
-      <article class="work work-flip tone-5" data-topics="bio sw">
+      <article class="work tone-5" data-topics="bio sw">
         <div class="work-media work-shot" data-slot="finger-color" data-alt="The hand-symptom checker's start screen">
           <img src="images/screens/finger-color.jpg" alt="The hand-symptom checker’s start screen, with Raynaud’s, trigger finger and carpal tunnel checks" width="1440" height="900" loading="lazy">
         </div>
@@ -162,6 +163,24 @@
           </dl>
           <p class="stack">JavaScript, MediaPipe, Chart.js, Python, XGBoost, Gemini API</p>
           <p class="work-links"><a class="text-link" href="https://finger-color.vercel.app">Try it live</a><a class="text-link" href="https://github.com/Samuel0720-source/finger-color">Code on GitHub</a><a class="text-link" href="reports/Camera_Hand_Symptom_Checker_Pilot_Validation_Report_2026.pdf">Pilot report (PDF)</a></p>
+        </div>
+      </article>
+
+      <article class="work tone-1" id="clearcart" data-topics="sw" aria-labelledby="clearcart-title">
+        <a class="work-media work-shot" data-slot="clearcart" href="https://clearcart-beta.vercel.app/">
+          <img src="images/screens/clearcart.jpg" alt="Open ClearCart, a searchable catalog of keyboards and mice" width="1440" height="900" loading="lazy">
+        </a>
+        <div class="work-text">
+          <h3 id="clearcart-title">ClearCart</h3>
+          <p class="work-tag">Product search across 3,729 keyboard and mouse listings</p>
+          <ul class="topics"><li class="topic-sw">Software &amp; data</li></ul>
+          <dl class="facts">
+            <div><dt>Problem</dt><dd>For “Bluetooth mouse under $25,” the original search ranked a $25.99 listing third.</dd></div>
+            <div><dt>My part</dt><dd>I combined keyword and vector search, checked price and connection before ranking, and showed the listing text behind each decision.</dd></div>
+            <div><dt>Result</dt><dd>Among 190 results, budget violations fell from 45 to 0. Relevance (nDCG@10) fell from 0.870 to 0.750 across all 30 searches. A language model wrote and graded the test.</dd></div>
+          </dl>
+          <p class="stack">Python, FastAPI, BM25, MiniLM, FAISS, JavaScript</p>
+          <p class="work-links"><a class="text-link" href="https://clearcart-beta.vercel.app/">Try it live</a><a class="text-link" href="https://clearcart-beta.vercel.app/compare?q=Bluetooth%20mouse%20under%20%2425">Compare rankings</a><a class="text-link" href="https://clearcart-beta.vercel.app/about#results">Test results</a></p>
         </div>
       </article>
 
@@ -183,7 +202,7 @@
         </div>
       </article>
 
-      <article class="work work-flip tone-1" data-topics="sw">
+      <article class="work tone-1" data-topics="sw">
         <div class="work-media work-figure">
           <p class="figure-big num">1.2% <span role="img" aria-label="to">→</span> 0.4%</p>
           <p class="figure-note">Failed requests during faults, with no protection and with rules + AI. A crashed server is back to full traffic in 14 s.</p>
@@ -220,7 +239,7 @@
         </div>
       </article>
 
-      <article class="work work-flip tone-4" data-topics="mech bio">
+      <article class="work tone-4" data-topics="mech bio">
         <div class="work-media work-figure">
           <p class="figure-big num">2 parts</p>
           <p class="figure-note">For the knee cycloidal drive: a ø40 mm steel spacer and a ø155 mm aluminum plate, 2 of each.</p>
@@ -291,10 +310,10 @@
         <h2 id="toolkit-title">Toolkit</h2>
       </div>
       <div class="tools" data-sort>
-        <div class="tool-group tone-3" data-topics="bio sw"><h3>Data and ML</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>MediaPipe</li></ul></div>
+        <div class="tool-group tone-3" data-topics="bio sw"><h3>Data and ML</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>MediaPipe</li><li>BM25</li><li>MiniLM</li><li>FAISS</li></ul></div>
         <div class="tool-group tone-2" data-topics="mech bio"><h3>Hardware and CAD</h3><ul class="chips"><li>Load cells</li><li>IMUs</li><li>3D printing</li><li>SolidWorks</li><li>Fusion 360</li><li>Blender</li><li>KiCad</li></ul></div>
         <div class="tool-group tone-1" data-topics="sw bio mech"><h3>Code</h3><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li></ul></div>
-        <div class="tool-group tone-4" data-topics="sw"><h3>Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Flask</li><li>Supabase</li><li>WebRTC</li></ul></div>
+        <div class="tool-group tone-4" data-topics="sw"><h3>Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Flask</li><li>FastAPI</li><li>Supabase</li><li>WebRTC</li></ul></div>
         <div class="tool-group tone-5" data-topics="sw"><h3>Testing and ops</h3><ul class="chips"><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>pytest</li><li>Playwright</li></ul></div>
         <div class="tool-group tone-1"><h3>Languages</h3><ul class="chips"><li>English</li><li>Korean</li></ul></div>
       </div>

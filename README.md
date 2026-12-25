@@ -4,7 +4,12 @@ Personal portfolio of Samuel Koo, first-year Biomedical Engineering (Co-op) at t
 Live at **https://samuel-koo.vercel.app**.
 
 Every project on the site is shown with the test result behind it: NEPHRON, a camera hand-symptom checker,
-a grip dynamometer, ResiliGuard, Duri and Biotron knee cycloidal parts.
+[ClearCart](https://clearcart-beta.vercel.app/), a grip dynamometer, ResiliGuard, Duri and Biotron knee cycloidal parts.
+
+Open [the software view](https://samuel-koo.vercel.app/?focus=sw#clearcart) to start with ClearCart.
+Its [browser demo](https://clearcart-beta.vercel.app/) searches the historical catalog.
+The [ranking comparison](https://clearcart-beta.vercel.app/compare) shows saved output from the Python engine.
+The [evaluation](https://clearcart-beta.vercel.app/about#results) reports both requirement violations and relevance.
 
 ## What's here
 
