@@ -1,0 +1,173 @@
+%-------------------------
+% Resume in LaTeX (based on Jake Gutierrez's template, MIT license)
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\setlength{\footskip}{4pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[1]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1.6pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Samuel Koo} \\ \vspace{3pt}
+    \small
+    604-727-3543 $|$
+    \href{mailto:s2koo@uwaterloo.ca}{s2koo@uwaterloo.ca} $|$
+    \href{https://www.linkedin.com/in/samuel-koo-9a80b2435/}{\underline{LinkedIn}} $|$
+    \href{https://samuel-koo.vercel.app}{\underline{Portfolio}} $|$
+    \href{https://github.com/Samuel0720-source}{\underline{GitHub}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \vspace{-2pt}\item
+      \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{BASc, Honours Biomedical Engineering, Co-op} $|$ \textit{\small University of Waterloo} & Sep 2026 -- Present \\
+      \end{tabular*}\vspace{-7pt}
+      \resumeItemListStart
+        \resumeItem{Relevant Coursework: Data Structures \& Algorithms, Digital Computation, User-Centered Design, Machine Learning \& AI}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \item\small
+    \textbf{Programming:} Python, C++, JavaScript, TypeScript, SQL (PostgreSQL), HTML, CSS \\
+    \textbf{Algorithms:} inverted indexes, hash maps, rank fusion, row locking, load balancing, Monte Carlo simulation, permutation tests \\
+    \textbf{AI \& LLMs:} Claude Code, Codex, Gemini API, LLM-as-judge evaluation, Sentence Transformers, FAISS, cross-encoder reranking \\
+    \textbf{Web \& APIs:} FastAPI, Flask, React, Next.js, Vite, Supabase, WebRTC, PWA, Chrome Extensions (MV3), Gemini API, Vercel \\
+    \textbf{Tools \& Testing:} Git, Docker, GitHub Actions, Prometheus, Grafana, Locust, pytest, Playwright, A/B testing, Bland--Altman \\
+    \textbf{Data \& ML:} NumPy, pandas, SciPy, scikit-learn, PyTorch, XGBoost, MediaPipe, SimpleITK, Excel, Matplotlib, Monte Carlo \\
+    \textbf{Languages:} English and Korean (fluent)
+  \end{itemize}
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{ClearCart: Hybrid Product Search Engine} $|$ \emph{Python, FastAPI, BM25, MiniLM, FAISS, JavaScript} $|$ \href{https://clearcart-beta.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Built an \textbf{inverted index} with hash-mapped posting lists, scoring BM25 \textbf{60x} faster and matching all \textbf{111,870} scan scores}
+      \resumeItem{Merged keyword and vector results with reciprocal rank fusion, then reranked the top \textbf{50} with a cross-encoder behind FastAPI}
+      \resumeItem{Cut wrong-price results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results over 3,729 Amazon listings}
+      \resumeItem{Simulated \textbf{120,000 A/A and A/B tests}: checking early raised false positives from 5.2\% to 14.6\%; Bonferroni cut them to 3.2\%}
+      \resumeItem{Used an \textbf{LLM as judge} to grade \textbf{839} query-product pairs, then audited 110 AI-written labels by hand before relying on them}
+      \resumeItem{Directed \textbf{Claude Code and Codex} with written repo rules, gating AI-written changes behind \textbf{141 automated tests} in CI}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{Duri: Real-Time App for Two} $|$ \emph{Next.js, TypeScript, PostgreSQL, Supabase, WebRTC, Playwright} $|$ \href{https://duri-chrome-starter.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Shipped a website, PWA and \textbf{Chrome Web Store} extension from one TypeScript codebase, with calls and eight live games}
+      \resumeItem{Prevented race conditions with row locks and revision numbers inside \textbf{92 secured Postgres functions} that hold all game rules}
+      \resumeItem{Cut popup token requests \textbf{90\%}, from 475 to 49 ms, by verifying JWTs locally instead of calling the auth server}
+      \resumeItem{Wrote one golf physics simulation in SQL and TypeScript, matching on \textbf{270} test shots, with \textbf{109} unit and database tests in CI}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{ResiliGuard: Self-Healing Server Platform} $|$ \emph{Python, FastAPI, Docker, Prometheus, Grafana, Locust} $|$ \href{https://andrewoh077.github.io/Software-project/}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Co-built a self-healing 3-server platform (team of 3), cutting failed requests from \textbf{1.2\% to 0.4\%} and spike p99 by 65\%}
+      \resumeItem{Flagged a server failing 30\% of requests in \textbf{21 seconds} with z-scores on Prometheus metrics while its health check still passed}
+      \resumeItem{Ran a \textbf{10-run A/B test} under load showing the alerts alone cut errors by \textbf{47\%}, from 1.93\% to 1.02\% (permutation p = 0.008)}
+      \resumeItem{Traced refused requests to a shared gateway limit and gave each server its own, cutting wrong refusals from \textbf{9.2\% to 3.3\%}}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{Camera-Based Hand Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Gemini API} $|$ \href{https://finger-color.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Simulated \textbf{10,000 patients} to find and fix two detection bugs, raising trigger finger detection from 85.6\% to \textbf{96.2\%}}
+      \resumeItem{Trained XGBoost on CIELAB color features, raising blue-phase detection from \textbf{36\% to 100\%} on the darkest simulated skin tone}
+      \resumeItem{Added a \textbf{Gemini} assistant behind fixed urgent-symptom rules, an action allowlist and rate limits, so the AI never decides care}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, pytest} $|$ \href{https://gripcheck.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Trained a random forest to flag unreliable trials, scoring \textbf{0.99 macro-F1} versus 0.92 for rules on 1,000 simulated users}
+      \resumeItem{Covered metrics, filters and the full test protocol with \textbf{102 pytest tests}, including a simulated Arduino data stream}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{NEPHRON: Digital Twin for a Farm Drainage Filter} $|$ \emph{Python, NumPy, Matplotlib} $|$ \href{https://samuel-koo.vercel.app/images/nephron-twin.mp4}{\underline{Video Demo}}}
+    \resumeItemListStart
+      \resumeItem{Built a Monte Carlo digital twin of \textbf{200} storm seasons, raising atrazine removal from \textbf{89\% to 94\%}}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Undergraduate Researcher, PhotoMedicine Labs}{Oct 2026 -- Present}
+      {University of Waterloo, Prof. Parsin Haji Reza}{Waterloo, ON}
+    \resumeItemListStart
+      \resumeItem{Analyze PARS microscopy images in \textbf{Python} as part of lab training in signal intensity measurement and tissue segmentation}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Biotron Design Team Member}{Sep 2026 -- Present}
+      {University of Waterloo, Exo Mechanical Subteam}{Waterloo, ON}
+    \resumeItemListStart
+      \resumeItem{Designed a \textbf{40 mm} diameter, 19.05 mm thick steel shaft spacer in SolidWorks for an exoskeleton's cycloidal knee drive}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------AWARDS-----------
+\section{Awards}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{1st Place, Bioengineering}, Waterloo Engineering Competition (Nov 2026) $|$ Advanced to the Ontario Engineering Competition \\
+     \textbf{President's Scholarship of Distinction}, University of Waterloo \\
+     \textbf{School Champion}, Cayley Contest, Centre for Education in Mathematics and Computing (CEMC)
+    }}
+ \end{itemize}
+
+\end{document}
