@@ -178,9 +178,10 @@ addEventListener('scroll', () => { if (!spyQueued) { spyQueued = true; requestAn
 addEventListener('resize', spy);
 spy();
 
-// Field switcher: every list marked data-sort puts the chosen field's items first (first-listed topic
-// first), keeping page order otherwise. The page's own order is the biomedical one, so no-JS readers get that.
-const LENSES = { bio: 'biomedical', sw: 'software', mech: 'mechanical' };
+// Field switcher: every list marked data-sort puts the chosen field's items first, keeping page order
+// otherwise. The page's own order is the résumé's ("All"), so no-JS readers get that. The résumé button follows the field too.
+const LENSES = { all: 'all', bio: 'biomedical', sw: 'software', mech: 'mechanical' };
+const RESUMES = { sw: ['Software', 'Samuel_Koo_Resume_Software.pdf'], bio: ['Biotech', 'Samuel_Koo_Resume_Biotech.pdf'], mech: ['Hardware', 'Samuel_Koo_Resume_Hardware.pdf'] };
 const lensBar = document.querySelector('[data-lens-bar]');
 if (lensBar) {
   const lensStatus = lensBar.querySelector('[data-lens-status]');
@@ -193,18 +194,22 @@ if (lensBar) {
     for (const [ul, items] of lists) {
       ul.append(...items.map((el, i) => [el, rank(el, lens), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([el]) => el));
     }
-    if (announce) lensStatus.textContent = `Showing ${LENSES[lens]} work first.`;
+    const [role, file] = RESUMES[lens] ?? ['', 'Samuel_Koo_Resume.pdf'];
+    const resume = document.querySelector('[data-resume]');
+    resume.href = file;
+    resume.textContent = `${role} résumé (PDF)`.trim().replace(/^r/, 'R');
+    if (announce) lensStatus.textContent = lens === 'all' ? 'Showing all work in résumé order.' : `Showing ${LENSES[lens]} work first.`;
   };
   lensBar.addEventListener('click', (e) => {
     const b = e.target.closest('button[value]');
     if (!b || !Object.hasOwn(LENSES, b.value)) return;
     setLens(b.value, true);
     const url = new URL(location.href);
-    if (b.value === 'bio') url.searchParams.delete('focus'); else url.searchParams.set('focus', b.value);
+    if (b.value === 'all') url.searchParams.delete('focus'); else url.searchParams.set('focus', b.value);
     history.replaceState(null, '', url); // shareable: ?focus=sw or ?focus=mech
   });
   const asked = new URLSearchParams(location.search).get('focus');
-  setLens(Object.hasOwn(LENSES, asked ?? "") ? asked : 'bio', false);
+  setLens(Object.hasOwn(LENSES, asked ?? "") ? asked : 'all', false);
   lensBar.hidden = false;
 }
 

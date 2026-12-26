@@ -1,0 +1,168 @@
+%-------------------------
+% Resume in LaTeX (based on Jake Gutierrez's template, MIT license)
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\setlength{\footskip}{4pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[1]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1.6pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Samuel Koo} \\ \vspace{3pt}
+    \small
+    604-727-3543 $|$
+    \href{mailto:s2koo@uwaterloo.ca}{s2koo@uwaterloo.ca} $|$
+    \href{https://www.linkedin.com/in/samuel-koo-9a80b2435/}{\underline{LinkedIn}} $|$
+    \href{https://samuel-koo.vercel.app}{\underline{Portfolio}} $|$
+    \href{https://github.com/Samuel0720-source}{\underline{GitHub}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \vspace{-2pt}\item
+      \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{BASc, Honours Biomedical Engineering, Co-op} $|$ \textit{\small University of Waterloo} & Sep 2026 -- Present \\
+      \end{tabular*}\vspace{-7pt}
+      \resumeItemListStart
+        \resumeItem{Relevant Coursework: Data Structures \& Algorithms, Digital Computation, User-Centered Design, Machine Learning \& AI}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \item\small
+    \textbf{Data \& ML:} NumPy, pandas, SciPy, scikit-learn, PyTorch, XGBoost, MediaPipe, SimpleITK, Excel, Matplotlib, Monte Carlo \\
+    \textbf{Programming:} Python, C++, JavaScript, TypeScript, SQL (PostgreSQL), HTML, CSS \\
+    \textbf{Search \& Ranking:} BM25, FAISS, MiniLM, Sentence Transformers, reciprocal rank fusion, cross-encoder reranking, nDCG@10 \\
+    \textbf{Tools \& Testing:} Git, Docker, GitHub Actions, Prometheus, Grafana, Locust, pytest, Playwright, A/B testing, Bland--Altman \\
+    \textbf{Hardware \& CAD:} Arduino, HX711, load cells, strain gauges, SolidWorks, Onshape, Fusion 360, AutoCAD, KiCad, 3D printing \\
+    \textbf{Languages:} English and Korean (fluent)
+  \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Undergraduate Researcher, PhotoMedicine Labs}{Oct 2026 -- Present}
+      {University of Waterloo, Prof. Parsin Haji Reza}{Waterloo, ON}
+    \resumeItemListStart
+      \resumeItem{Analyze PARS microscopy images in \textbf{Python} as part of lab training in signal intensity measurement and tissue segmentation}
+      \resumeItem{Train in \textbf{laser beam characterization}, measuring power, spot size and fluence with an optical power meter and beam profiler}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Biotron Design Team Member}{Sep 2026 -- Present}
+      {University of Waterloo, Exo Mechanical Subteam}{Waterloo, ON}
+    \resumeItemListStart
+      \resumeItem{Designed a \textbf{40 mm} diameter, 19.05 mm thick steel shaft spacer in SolidWorks for an exoskeleton's cycloidal knee drive}
+      \resumeItem{Modeled the matching \textbf{155 mm} spacer plate in SolidWorks for waterjet cutting from a 3.18 mm sheet of 6061 aluminum alloy}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Camera-Based Hand Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Gemini API} $|$ \href{https://finger-color.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Measured a \textbf{+0.5\textdegree{}} finger angle bias against a goniometer in a three-person pilot and reduced false thumb catches from 6 to 2}
+      \resumeItem{Set pass/fail rules before the pilot and reported misses openly: 95\% limits of $-$14.9\textdegree{} to +15.8\textdegree{} against a \textbf{$\pm$15\textdegree{}} target}
+      \resumeItem{Detected \textbf{96.2\%} of trigger finger cases in 10,000 simulated users with no false color alerts in 3,200 simulated healthy hands}
+      \resumeItem{Used XGBoost and CIELAB color features to raise blue-phase detection from \textbf{36\% to 100\%} on the darkest simulated skin tone}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{NEPHRON: Digital Twin for a Farm Drainage Filter} $|$ \emph{Python, NumPy, Matplotlib} $|$ \href{https://samuel-koo.vercel.app/images/nephron-twin.mp4}{\underline{Video Demo}}}
+    \resumeItemListStart
+      \resumeItem{Built the digital twin: \textbf{183-day} Monte Carlo seasons of storm flow and carbon saturation that show when to store water}
+      \resumeItem{Scheduled carbon changes using saturation estimates, raising atrazine removal from \textbf{89\% to 94\%} over 200 simulated seasons}
+      \resumeItem{Estimated a \textbf{47\%} drop in river atrazine load at CAD 750 per hectare per year, rising to 67\% with the addition of buffer strips}
+      \resumeItem{Co-designed a gravity-fed atrazine filter with a woodchip trench and \textbf{3-stage} carbon bed for agricultural runoff in Quebec}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{ClearCart: Hybrid Product Search Engine} $|$ \emph{Python, FastAPI, BM25, MiniLM, FAISS, JavaScript} $|$ \href{https://clearcart-beta.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Cut wrong-price results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
+      \resumeItem{Ran \textbf{10,000 A/A simulations}: five interim checks raised false positives from 5.2\% to 14.6\%; Bonferroni cut them to 3.2\%}
+      \resumeItem{Fused BM25 and MiniLM vector search, reranked with a cross-encoder and served results with evidence through \textbf{FastAPI}}
+      \resumeItem{Built an inverted index over \textbf{3,729} Amazon listings, cutting median BM25 scoring \textbf{60x} (5.1 to 0.09 ms) with the same rankings}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, pytest} $|$ \href{https://gripcheck.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Interpolated force onset between samples, cutting rate-of-force error from \textbf{5.4\% to 2.5\%} in 2,000 simulated trials at 50 Hz}
+      \resumeItem{Trained a random forest to flag unreliable trials, scoring \textbf{0.99 macro-F1} versus 0.92 for rules on 1,000 simulated users}
+      \resumeItem{Wrote the Flask app for a two-person build, streaming a \textbf{100 kg} load cell to score five force-time metrics against published norms}
+    \resumeItemListEnd
+  \resumeProjectHeading
+    {\textbf{ResiliGuard: Self-Healing Server Platform} $|$ \emph{Python, FastAPI, Docker, Prometheus, Grafana, Locust} $|$ \href{https://andrewoh077.github.io/Software-project/}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Ran a \textbf{10-run A/B test} under load showing the alerts alone cut errors by \textbf{47\%}, from 1.93\% to 1.02\% (permutation p = 0.008)}
+      \resumeItem{Flagged a server failing 30\% of requests in \textbf{21 seconds} with z-scores on Prometheus metrics while its health check still passed}
+      \resumeItem{Co-built a self-healing 3-server platform (team of 3), cutting failed requests from \textbf{1.2\% to 0.4\%} and spike p99 by 65\%}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------AWARDS-----------
+\section{Awards}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{1st Place, Bioengineering}, Waterloo Engineering Competition (Nov 2026) $|$ Advanced to the Ontario Engineering Competition \\
+     \textbf{President's Scholarship of Distinction}, University of Waterloo \\
+     \textbf{School Champion}, Cayley Contest, Centre for Education in Mathematics and Computing (CEMC)
+    }}
+ \end{itemize}
+
+\end{document}
