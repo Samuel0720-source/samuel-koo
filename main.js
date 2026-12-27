@@ -74,20 +74,20 @@ if (svg && track && marker) {
   let trail = [], lap = 0, lapStart = null, best = null;
   const drawTrail = () => trailEl.setAttribute('d', trail.length > 1 ? 'M' + trail.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' L') : '');
 
-  let s = 0, vel = 0, target = null, dragging = false, active = -1, engaged = false;
+  let s = GATES[0].at, vel = 0, target = null, dragging = false, active = -1, engaged = false;
   const keys = new Set();
 
   const place = () => {
     const p = at(s);
     const deg = (angleAt(s) * 180) / Math.PI + (vel < 0 ? 180 : 0);
     marker.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${deg}) scale(1.3)`);
-    const near = GATES.findIndex((g) => loopDist(s, g.at) < 0.025);
+    // Every point on the circuit belongs to the closest checkpoint.
+    const near = GATES.reduce((closest, gate, i) =>
+      loopDist(s, gate.at) < loopDist(s, GATES[closest].at) ? i : closest, 0);
     if (near !== active) {
       active = near;
       gateEls.forEach((el, i) => el.classList.toggle('is-near', i === near));
-      if (engaged) status.textContent = near < 0
-        ? 'Keep driving to the next checkpoint.'
-        : `Checkpoint ${GATES[near].num}, ${GATES[near].name}. Press Enter or click the gate to open it.`;
+      status.textContent = `${GATES[near].name} selected. Press Enter to open.`;
     }
   };
 
@@ -127,19 +127,40 @@ if (svg && track && marker) {
   let running = false;
   const run = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
 
+  // A tap selects one section, while holding a key drives continuously.
+  let keyDownAt = 0;
+  let startGate = 0;
+  const driveKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd'];
   svg.addEventListener('focusout', () => keys.clear());
-  svg.addEventListener('keydown', (e) => {
+  const drive = e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd'].includes(k)) {
+    if (driveKeys.includes(k) && document.activeElement === svg) {
+      if (!keys.size) {
+        keyDownAt = performance.now();
+        startGate = active;
+      }
       e.preventDefault(); engaged = true; keys.add(k); run();
     } else if (k === 'Enter' && document.activeElement === svg && active >= 0) {
+      e.preventDefault();
+      keys.clear(); vel = 0; target = null;
       const head = document.querySelector(`${GATES[active].href} h2`);
       location.hash = GATES[active].href;
       if (head) { head.setAttribute('tabindex', '-1'); head.focus(); } // move keyboard focus off the map
     }
+  };
+  svg.addEventListener('keydown', drive);
+  addEventListener('keyup', e => {
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (!keys.delete(key) || keys.size) return;
+    if (performance.now() - keyDownAt < 190) {
+      const direction = ['ArrowRight', 'ArrowUp', 'w', 'd'].includes(key) ? 1 : -1;
+      const next = (startGate + direction + GATES.length) % GATES.length;
+      s = GATES[next].at;
+      target = null; vel = 0; lapStart = null; trail = [];
+      drawTrail(); place();
+    }
   });
-  addEventListener('keyup', (e) => keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key));
   addEventListener('blur', () => keys.clear());
 
   const nearest = (e) => {
@@ -157,10 +178,39 @@ if (svg && track && marker) {
   svg.addEventListener('pointerup', () => { dragging = false; });
   svg.addEventListener('pointercancel', () => { dragging = false; });
 
-  // Start just behind the line and roll up to the first checkpoint.
-  s = 0.97; place();
-  if (reduced) { s = GATES[0].at; place(); } else { setTimeout(() => { if (!engaged) { target = GATES[0].at; run(); } }, 500); }
+  place();
+  // With the hero in view the arrow keys work immediately. Keep native keys in forms and links.
+  document.addEventListener('keydown', event => {
+    if (event.target !== document.body || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || document.querySelector('.route.is-3d')) return;
+    const rect = svg.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > innerHeight) return;
+    svg.focus({ preventScroll: true });
+    event.preventDefault();
+    drive(event);
+  });
 }
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#navigation');
+menu.hidden = false;
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.querySelector('.nav').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
 
 // Nav: light up the checkpoint you are passing (the last section whose top is above 40% of the screen).
 const links = new Map([...document.querySelectorAll('.nav-list a')].map((a) => [a.getAttribute('href').slice(1), a]));
@@ -178,45 +228,105 @@ addEventListener('scroll', () => { if (!spyQueued) { spyQueued = true; requestAn
 addEventListener('resize', spy);
 spy();
 
-// Field switcher: every list marked data-sort puts the chosen field's items first (first-listed topic
-// first), keeping page order otherwise. The page's own order is the biomedical one, so no-JS readers get that.
-const LENSES = { bio: 'biomedical', sw: 'software', mech: 'mechanical' };
-const lensBar = document.querySelector('[data-lens-bar]');
-if (lensBar) {
-  const lensStatus = lensBar.querySelector('[data-lens-status]');
-  const lists = [...document.querySelectorAll('[data-sort]')].map((ul) => [ul, [...ul.children]]);
-  const rank = (el, lens) => { const i = (el.dataset.topics || '').split(' ').indexOf(lens); return i < 0 ? 99 : i; };
-  const setLens = (lens, announce) => {
-    document.documentElement.dataset.lens = lens;
-    lensBar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === lens)));
-    document.querySelectorAll('.lead[data-for]').forEach((p) => { p.hidden = p.dataset.for !== lens; });
-    for (const [ul, items] of lists) {
-      ul.append(...items.map((el, i) => [el, rank(el, lens), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([el]) => el));
-    }
-    if (announce) lensStatus.textContent = `Showing ${LENSES[lens]} work first.`;
-  };
-  lensBar.addEventListener('click', (e) => {
-    const b = e.target.closest('button[value]');
-    if (!b || !Object.hasOwn(LENSES, b.value)) return;
-    setLens(b.value, true);
-    const url = new URL(location.href);
-    if (b.value === 'bio') url.searchParams.delete('focus'); else url.searchParams.set('focus', b.value);
-    history.replaceState(null, '', url); // shareable: ?focus=sw or ?focus=mech
-  });
-  const asked = new URLSearchParams(location.search).get('focus');
-  setLens(Object.hasOwn(LENSES, asked ?? "") ? asked : 'bio', false);
-  lensBar.hidden = false;
+// Keep related project links reachable even after narrowing the list.
+const roles = {
+  all: ['', 'Samuel_Koo_Resume.pdf'],
+  sw: ['Software', 'Samuel_Koo_Resume_Software.pdf'],
+  mech: ['Hardware', 'Samuel_Koo_Resume_Hardware.pdf'],
+  bio: ['Biotech', 'Samuel_Koo_Resume_Biotech.pdf']
+};
+const controls = document.querySelector('.project-controls');
+const search = controls.querySelector('input');
+const statusLine = controls.querySelector('[data-lens-status]');
+const empty = document.querySelector('#no-results');
+const resume = document.querySelector('[data-resume]');
+const cards = [...document.querySelectorAll('.work')];
+const directory = document.querySelector('.project-index');
+const projectLinks = cards.map(card => {
+  const item = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = '#' + card.id;
+  link.textContent = card.querySelector('h3').textContent;
+  item.append(link);
+  directory.querySelector('ul').append(item);
+  return item;
+});
+const terms = text => text.toLowerCase().replace(/[-–,./]/g, ' ').trim().split(/\s+/);
+const aliases = { sw: 'software data', bio: 'biomedical health', mech: 'hardware mechanical' };
+const index = cards.map(card => {
+  const topics = card.dataset.topics.split(' ');
+  const keywords = [card.textContent, ...topics.map(topic => aliases[topic]), card.id];
+  if (card.id === 'clearcart') keywords.push('machine learning ml semantic retrieval vector embeddings');
+  if (['grip','hand-checker'].includes(card.id)) keywords.push('machine learning ml');
+  return { card, topics, text: terms(keywords.join(' ')).join(' ') };
+});
+let focus = new URLSearchParams(location.search).get('focus');
+if (!Object.hasOwn(roles, focus)) focus = 'all';
+function filterProjects() {
+  const query = terms(search.value);
+  let count = 0;
+  for (const [i, {card, topics, text}] of index.entries()) {
+    card.hidden = !(focus === 'all' || topics.includes(focus)) || !query.every(word => text.includes(word));
+    projectLinks[i].hidden = card.hidden;
+    if (!card.hidden) count++;
+  }
+  directory.hidden = count < 2;
+  empty.hidden = count > 0;
+  statusLine.textContent = `${count} matching project${count === 1 ? '' : 's'}`;
+  controls.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.value === focus)));
+  const [label, file] = roles[focus];
+  resume.href = file;
+  resume.textContent = label ? label + ' résumé (PDF)' : 'Résumé (PDF)';
+  spy();
 }
+function choose(value) {
+  focus = value;
+  filterProjects();
+  const url = new URL(location.href);
+  if (value === 'all') url.searchParams.delete('focus');
+  else url.searchParams.set('focus', value);
+  history.replaceState(null, '', url);
+}
+function revealProject(hash) {
+  if (cards.some(card => card.hidden && '#' + card.id === hash)) {
+    search.value = '';
+    choose('all');
+  }
+}
+controls.addEventListener('click', e => {
+  const button = e.target.closest('button[value]');
+  if (button) choose(button.value);
+});
+search.addEventListener('input', filterProjects);
+empty.querySelector('button').addEventListener('click', () => {
+  search.value = '';
+  choose('all');
+  search.focus();
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) revealProject(link.getAttribute('href'));
+});
+addEventListener('hashchange', () => {
+  revealProject(location.hash);
+  const target = cards.find(c => '#' + c.id === location.hash);
+  if (target) target.scrollIntoView();
+});
+controls.hidden = controls.querySelector('[data-lens-bar]').hidden = false;
+filterProjects();
+revealProject(location.hash);
 
-// NEPHRON loop: the poster still without JS or with reduced motion; otherwise it plays, with a pause button (WCAG 2.2.2).
+// The field simulation loads only on demand.
 const loop = document.querySelector('.work-loop video');
-if (loop) {
-  const btn = loop.parentElement.querySelector('.loop-toggle');
-  const play = (on) => { if (on) loop.play().catch(() => {}); else loop.pause(); btn.textContent = on ? 'Pause the loop' : 'Play the loop'; };
-  btn.addEventListener('click', () => play(loop.paused));
-  play(!reduced);
-  btn.hidden = false;
-}
+const toggle = document.querySelector('.loop-toggle');
+toggle.hidden = false;
+toggle.textContent = 'Play video';
+toggle.addEventListener('click', () => {
+  if (!loop.paused) return loop.pause();
+  loop.play().catch(() => { toggle.textContent = 'Retry video'; });
+});
+loop.addEventListener('playing', () => { toggle.textContent = 'Pause video'; });
+loop.addEventListener('pause', () => { toggle.textContent = 'Play video'; });
 
 // 3D race: offered only where WebGL works; three.js and the game load on the first press.
 const raceBtn = document.querySelector('.race-start');
@@ -230,9 +340,15 @@ if (raceBtn && hasGL) {
       const { startRace } = await import('./race3d.js');
       startRace(document.querySelector('.route'));
     } catch (err) {
+      const route = raceBtn.closest('.route');
+      route.querySelector('.r3')?.remove();
+      route.classList.remove('is-3d');
+      raceBtn.hidden = true;
+      svg.focus({ preventScroll: true });
+      status.textContent = '3D mode is unavailable. Use the arrow keys on the map.';
       console.warn('3D race failed to load; the map still works.', err);
     }
-    raceBtn.disabled = false; label.textContent = 'Play the 3D race';
+    raceBtn.disabled = false; label.textContent = 'Play 3D race';
   });
   document.querySelector('.route').addEventListener('race3d:stop', () => raceBtn.focus());
 }
