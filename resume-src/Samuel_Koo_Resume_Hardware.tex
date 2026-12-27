@@ -12,6 +12,7 @@
 \usepackage{fancyhdr}
 \usepackage{tabularx}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
 
@@ -60,7 +61,7 @@
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape Samuel Koo} \\ \vspace{3pt}
+    \textbf{\Huge Samuel Koo} \\ \vspace{3pt}
     \small
     604-727-3543 $|$
     \href{mailto:s2koo@uwaterloo.ca}{s2koo@uwaterloo.ca} $|$
@@ -119,8 +120,8 @@
   \resumeProjectHeading
     {\textbf{ClearCart: Hybrid Product Search Engine} $|$ \emph{Python, FastAPI, BM25, MiniLM, FAISS, JavaScript} $|$ \href{https://clearcart-beta.vercel.app}{\underline{Live Demo}}}
     \resumeItemListStart
-      \resumeItem{Built an inverted index over \textbf{3,729} Amazon listings, cutting median BM25 scoring \textbf{60x} (5.1 to 0.09 ms) with the same rankings}
-      \resumeItem{Cut wrong-price results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
+      \resumeItem{Built an inverted index for \textbf{3,729} Amazon product listings, cutting median BM25 scoring time from \textbf{5.125 to 0.086 ms}}
+      \resumeItem{Cut over-budget results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
     \resumeItemListEnd
   \resumeProjectHeading
     {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, pytest} $|$ \href{https://gripcheck.vercel.app}{\underline{Live Demo}}}

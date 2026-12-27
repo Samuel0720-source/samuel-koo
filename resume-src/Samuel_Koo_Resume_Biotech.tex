@@ -12,6 +12,7 @@
 \usepackage{fancyhdr}
 \usepackage{tabularx}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
 
@@ -60,7 +61,7 @@
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape Samuel Koo} \\ \vspace{3pt}
+    \textbf{\Huge Samuel Koo} \\ \vspace{3pt}
     \small
     604-727-3543 $|$
     \href{mailto:s2koo@uwaterloo.ca}{s2koo@uwaterloo.ca} $|$
@@ -119,8 +120,8 @@
   \resumeProjectHeading
     {\textbf{ClearCart: Hybrid Product Search Engine} $|$ \emph{Python, FastAPI, BM25, MiniLM, FAISS, JavaScript} $|$ \href{https://clearcart-beta.vercel.app}{\underline{Live Demo}}}
     \resumeItemListStart
-      \resumeItem{Cut wrong-price results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
-      \resumeItem{Ran \textbf{10,000 A/A simulations}: five interim checks raised false positives from 5.2\% to 14.6\%; Bonferroni cut them to 3.2\%}
+      \resumeItem{Cut over-budget results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
+      \resumeItem{Applied Bonferroni correction across five checks, reducing false positives from 14.55\% to 3.22\% in \textbf{10,000 A/A simulations}}
     \resumeItemListEnd
   \resumeProjectHeading
     {\textbf{Camera-Based Hand Symptom Checker} $|$ \emph{JavaScript, MediaPipe, Python, XGBoost, Gemini API} $|$ \href{https://finger-color.vercel.app}{\underline{Live Demo}}}

@@ -162,6 +162,27 @@ if (svg && track && marker) {
   if (reduced) { s = GATES[0].at; place(); } else { setTimeout(() => { if (!engaged) { target = GATES[0].at; run(); } }, 500); }
 }
 
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#navigation');
+menu.hidden = false;
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.querySelector('.nav').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
+
 // Nav: light up the checkpoint you are passing (the last section whose top is above 40% of the screen).
 const links = new Map([...document.querySelectorAll('.nav-list a')].map((a) => [a.getAttribute('href').slice(1), a]));
 const spyTargets = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
@@ -178,50 +199,109 @@ addEventListener('scroll', () => { if (!spyQueued) { spyQueued = true; requestAn
 addEventListener('resize', spy);
 spy();
 
-// Field switcher: every list marked data-sort puts the chosen field's items first, keeping page order
-// otherwise. The page's own order is the résumé's ("All"), so no-JS readers get that. The résumé button follows the field too.
-const LENSES = { all: 'all', bio: 'biomedical', sw: 'software', mech: 'mechanical' };
-const RESUMES = { sw: ['Software', 'Samuel_Koo_Resume_Software.pdf'], bio: ['Biotech', 'Samuel_Koo_Resume_Biotech.pdf'], mech: ['Hardware', 'Samuel_Koo_Resume_Hardware.pdf'] };
-const lensBar = document.querySelector('[data-lens-bar]');
-if (lensBar) {
-  const lensStatus = lensBar.querySelector('[data-lens-status]');
-  const lists = [...document.querySelectorAll('[data-sort]')].map((ul) => [ul, [...ul.children]]);
-  const rank = (el, lens) => { const i = (el.dataset.topics || '').split(' ').indexOf(lens); return i < 0 ? 99 : i; };
-  const setLens = (lens, announce) => {
-    document.documentElement.dataset.lens = lens;
-    lensBar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === lens)));
-    document.querySelectorAll('.lead[data-for]').forEach((p) => { p.hidden = p.dataset.for !== lens; });
-    for (const [ul, items] of lists) {
-      ul.append(...items.map((el, i) => [el, rank(el, lens), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([el]) => el));
-    }
-    const [role, file] = RESUMES[lens] ?? ['', 'Samuel_Koo_Resume.pdf'];
-    const resume = document.querySelector('[data-resume]');
-    resume.href = file;
-    resume.textContent = `${role} résumé (PDF)`.trim().replace(/^r/, 'R');
-    if (announce) lensStatus.textContent = lens === 'all' ? 'Showing all work in résumé order.' : `Showing ${LENSES[lens]} work first.`;
-  };
-  lensBar.addEventListener('click', (e) => {
-    const b = e.target.closest('button[value]');
-    if (!b || !Object.hasOwn(LENSES, b.value)) return;
-    setLens(b.value, true);
-    const url = new URL(location.href);
-    if (b.value === 'all') url.searchParams.delete('focus'); else url.searchParams.set('focus', b.value);
-    history.replaceState(null, '', url); // shareable: ?focus=sw or ?focus=mech
-  });
-  const asked = new URLSearchParams(location.search).get('focus');
-  setLens(Object.hasOwn(LENSES, asked ?? "") ? asked : 'all', false);
-  lensBar.hidden = false;
+// The illustration opens the existing track in place. Checkpoints still link to page sections.
+const desk = document.querySelector('.desk');
+const arcade = document.querySelector('#racetrack');
+function showTrack(open) {
+  desk.hidden = open;
+  desk.setAttribute('aria-expanded', String(open));
+  arcade.hidden = !open;
+  (open ? svg : desk).focus({ preventScroll: true });
 }
+desk.disabled = false;
+desk.addEventListener('click', () => showTrack(true));
+arcade.querySelector('.desk-back').addEventListener('click', () => showTrack(false));
+arcade.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !event.defaultPrevented && !arcade.querySelector('.is-3d')) showTrack(false);
+});
 
-// NEPHRON loop: the poster still without JS or with reduced motion; otherwise it plays, with a pause button (WCAG 2.2.2).
-const loop = document.querySelector('.work-loop video');
-if (loop) {
-  const btn = loop.parentElement.querySelector('.loop-toggle');
-  const play = (on) => { if (on) loop.play().catch(() => {}); else loop.pause(); btn.textContent = on ? 'Pause the loop' : 'Play the loop'; };
-  btn.addEventListener('click', () => play(loop.paused));
-  play(!reduced);
-  btn.hidden = false;
+// Keep related project links reachable even after narrowing the list.
+const roles = {
+  all: ['', 'Samuel_Koo_Resume.pdf'],
+  sw: ['Software', 'Samuel_Koo_Resume_Software.pdf'],
+  mech: ['Hardware', 'Samuel_Koo_Resume_Hardware.pdf'],
+  bio: ['Biotech', 'Samuel_Koo_Resume_Biotech.pdf']
+};
+const controls = document.querySelector('.project-controls');
+const search = controls.querySelector('input');
+const statusLine = controls.querySelector('[data-lens-status]');
+const empty = document.querySelector('#no-results');
+const resume = document.querySelector('[data-resume]');
+const cards = [...document.querySelectorAll('.work')];
+const terms = text => text.toLowerCase().replace(/[-–,./]/g, ' ').trim().split(/\s+/);
+const aliases = { sw: 'software data', bio: 'biomedical health', mech: 'hardware mechanical' };
+const index = cards.map(card => {
+  const topics = card.dataset.topics.split(' ');
+  const keywords = [card.textContent, ...topics.map(topic => aliases[topic]), card.id];
+  if (card.id === 'clearcart') keywords.push('machine learning ml semantic retrieval vector embeddings');
+  if (['grip','hand-checker'].includes(card.id)) keywords.push('machine learning ml');
+  return { card, topics, text: terms(keywords.join(' ')).join(' ') };
+});
+let focus = new URLSearchParams(location.search).get('focus');
+if (!Object.hasOwn(roles, focus)) focus = 'all';
+function filterProjects() {
+  const query = terms(search.value);
+  let count = 0;
+  for (const {card, topics, text} of index) {
+    card.hidden = !(focus === 'all' || topics.includes(focus)) || !query.every(word => text.includes(word));
+    if (!card.hidden) count++;
+  }
+  empty.hidden = count > 0;
+  statusLine.textContent = `${count} matching project${count === 1 ? '' : 's'}`;
+  controls.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.value === focus)));
+  const [label, file] = roles[focus];
+  resume.href = file;
+  resume.firstChild.textContent = label ? label + ' résumé ' : 'Résumé ';
+  spy();
 }
+function choose(value) {
+  focus = value;
+  filterProjects();
+  const url = new URL(location.href);
+  if (value === 'all') url.searchParams.delete('focus');
+  else url.searchParams.set('focus', value);
+  history.replaceState(null, '', url);
+}
+function revealProject(hash) {
+  if (cards.some(card => card.hidden && '#' + card.id === hash)) {
+    search.value = '';
+    choose('all');
+  }
+}
+controls.addEventListener('click', e => {
+  const button = e.target.closest('button[value]');
+  if (button) choose(button.value);
+});
+search.addEventListener('input', filterProjects);
+empty.querySelector('button').addEventListener('click', () => {
+  search.value = '';
+  choose('all');
+  search.focus();
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) revealProject(link.getAttribute('href'));
+});
+addEventListener('hashchange', () => {
+  revealProject(location.hash);
+  const target = cards.find(c => '#' + c.id === location.hash);
+  if (target) target.scrollIntoView();
+});
+controls.hidden = controls.querySelector('[data-lens-bar]').hidden = false;
+filterProjects();
+revealProject(location.hash);
+
+// The field simulation loads only on demand.
+const loop = document.querySelector('.work-loop video');
+const toggle = document.querySelector('.loop-toggle');
+toggle.hidden = false;
+toggle.textContent = 'Play video';
+toggle.addEventListener('click', () => {
+  if (!loop.paused) return loop.pause();
+  loop.play().catch(() => { toggle.textContent = 'Retry video'; });
+});
+loop.addEventListener('playing', () => { toggle.textContent = 'Pause video'; });
+loop.addEventListener('pause', () => { toggle.textContent = 'Play video'; });
 
 // 3D race: offered only where WebGL works; three.js and the game load on the first press.
 const raceBtn = document.querySelector('.race-start');

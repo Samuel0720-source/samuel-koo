@@ -3,7 +3,15 @@
 Personal portfolio of Samuel Koo, first-year Biomedical Engineering (Co-op) at the University of Waterloo.
 Live at **https://samuel-koo.vercel.app**.
 
-The page follows the same order, titles and numbers as the résumé.
+The homepage links to three projects through their results. Search all seven projects by title or technology, or use the Software, Bio or Hardware filter to show the relevant projects and résumé. The general résumé is the default. Research has a separate link in Contact.
+
+- [Software projects](https://samuel-koo.vercel.app/?focus=sw#projects)
+- [ClearCart](https://samuel-koo.vercel.app/#clearcart)
+- [Software résumé](https://samuel-koo.vercel.app/Samuel_Koo_Resume_Software.pdf)
+
+The ClearCart demo runs keyword search. Its comparison page uses saved model output. The synthetic search evaluation and A/A simulations do not measure live customer behavior. The BM25 timing in the résumés refers only to the inverted index benchmark in Samuel0720-source/clearcart#22.
+
+The desk illustration opens a keyboard-accessible track. The 3D version loads only after a click. Fonts are served locally with the corresponding open font licenses in `fonts/`.
 
 | Project | Live | Code |
 |---|---|---|
@@ -21,7 +29,7 @@ The page follows the same order, titles and numbers as the résumé.
 |---|---|
 | `index.html` | The whole page |
 | `styles.css`, `tokens.css`, `base.css` | Styles; colours, type and spacing live in `tokens.css` |
-| `main.js` | The 2D track map, the field switcher (it also swaps the résumé link) and the NEPHRON loop |
+| `main.js` | The project search, role filters, track controls and video player |
 | `src/race3d.js` | Source of the 3D race (three.js) |
 | `race3d.js` | The built 3D race, loaded only when a visitor presses "Play the 3D race" |
 | `resume-src/` | LaTeX source of the five résumé PDFs (general, software, hardware, biotech, research) |
@@ -47,7 +55,7 @@ npx esbuild src/race3d.js --bundle --minify --format=esm --outfile=race3d.js
 ## Rebuild the résumé
 
 ```bash
-cd resume-src && for f in *.tex; do pdflatex "$f"; done && mv *.pdf ../
+cd resume-src && for f in *.tex; do pdflatex -halt-on-error "$f" && pdflatex -halt-on-error "$f" || exit 1; done && mv *.pdf ../
 ```
 
 ## Deploy
