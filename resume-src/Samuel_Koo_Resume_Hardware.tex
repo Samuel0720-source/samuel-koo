@@ -117,6 +117,12 @@
 \section{Projects}
 \resumeSubHeadingListStart
   \resumeProjectHeading
+    {\textbf{ClearCart: Hybrid Product Search Engine} $|$ \emph{Python, FastAPI, BM25, MiniLM, FAISS, JavaScript} $|$ \href{https://clearcart-beta.vercel.app}{\underline{Live Demo}}}
+    \resumeItemListStart
+      \resumeItem{Built an inverted index over \textbf{3,729} Amazon listings, cutting median BM25 scoring \textbf{60x} (5.1 to 0.09 ms) with the same rankings}
+      \resumeItem{Cut wrong-price results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
+    \resumeItemListEnd
+  \resumeProjectHeading
     {\textbf{Low-Cost 3D-Printed Grip Dynamometer} $|$ \emph{Python, Flask, Arduino, SciPy, scikit-learn, pytest} $|$ \href{https://gripcheck.vercel.app}{\underline{Live Demo}}}
     \resumeItemListStart
       \resumeItem{Wrote the Flask app for a two-person build, streaming a \textbf{100 kg} load cell to score five force-time metrics against published norms}
@@ -150,12 +156,6 @@
       \resumeItem{Flagged a server failing 30\% of requests in \textbf{21 seconds} with z-scores on Prometheus metrics while its health check still passed}
       \resumeItem{Ran a \textbf{10-run A/B test} under load showing the alerts alone cut errors by \textbf{47\%}, from 1.93\% to 1.02\% (permutation p = 0.008)}
       \resumeItem{Traced refused requests to a shared gateway limit and gave each server its own, cutting wrong refusals from \textbf{9.2\% to 3.3\%}}
-    \resumeItemListEnd
-  \resumeProjectHeading
-    {\textbf{ClearCart: Hybrid Product Search Engine} $|$ \emph{Python, FastAPI, BM25, MiniLM, FAISS, JavaScript} $|$ \href{https://clearcart-beta.vercel.app}{\underline{Live Demo}}}
-    \resumeItemListStart
-      \resumeItem{Built an inverted index over \textbf{3,729} Amazon listings, cutting median BM25 scoring \textbf{60x} (5.1 to 0.09 ms) with the same rankings}
-      \resumeItem{Cut wrong-price results from \textbf{45 to 0} and LLM-flagged violations from \textbf{93 to 48} in 190 results for 19 synthetic queries}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
