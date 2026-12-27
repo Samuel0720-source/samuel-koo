@@ -147,9 +147,22 @@
 
 /* ---------- sections ---------- */
 .section { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
-.section-head { display: flex; align-items: center; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
-.cp { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.18em 0.3em; border-radius: var(--radius-card); background: var(--tone); font-family: var(--font-display); font-weight: 700; font-size: var(--text-section); line-height: 1; color: var(--color-accent-ink); font-variant-numeric: tabular-nums; }
-.section h2 { font-size: var(--text-section); font-weight: 700; line-height: 1.08; letter-spacing: var(--tracking-display); }
+.section-head { display: flex; align-items: center; gap: clamp(10px, 1.2vw, 14px); margin-bottom: 30px; }
+.section-head .cp,
+.section-head h2 {
+  font: 700 clamp(2rem, 3.6vw, 2.875rem)/1.08 var(--font-display);
+  letter-spacing: -.055em;
+}
+.section-head .cp {
+  flex: none;
+  min-width: 1.6em;
+  padding: .08em .2em;
+  border-radius: .28em;
+  background: var(--tone);
+  color: var(--color-accent-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
 
 .chip { display: inline-flex; align-items: center; width: fit-content; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--tone, var(--color-accent)) 30%, var(--color-paper)); color: var(--color-ink); font-size: var(--text-sm); font-weight: 700; }
 
@@ -316,9 +329,6 @@ kbd { padding: 1px 5px; border: 1px solid #b9c1cc; border-radius: 4px; backgroun
 .highlights span::after { content: ' ↗'; }
 .highlights strong { display: block; margin: 7px 0 10px; color: var(--color-ink); font: 700 clamp(30px,3.4vw,46px)/1.12 var(--font-display); letter-spacing: -.055em; }
 .highlights a:hover span { text-decoration: underline; }
-.section h2 { font-weight: 700; letter-spacing: -.055em; font-size: clamp(32px,3.6vw,46px); }
-.section-head { margin-bottom: 30px; gap: 14px; }
-.cp { font-size: 20px; border-radius: 9px; }
 .project-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
 .lens { margin: 0; }
 .lens-buttons button { font-size: 15px; }
