@@ -11,7 +11,7 @@ The homepage links to three projects through their results. Search all seven pro
 
 The ClearCart demo runs keyword search. Its comparison page uses saved model output. The synthetic search evaluation and A/A simulations do not measure live customer behavior. The BM25 timing in the résumés refers only to the inverted index benchmark in Samuel0720-source/clearcart#22.
 
-The desk illustration opens a keyboard-accessible track. The 3D version loads only after a click. Fonts are served locally with the corresponding open font licenses in `fonts/`.
+The track is visible from the start. Tap an arrow key to select a section, hold to drive, then press Enter to open the highlighted section. Click any gate to jump directly. The optional 3D race loads only after a click. Fonts are served locally with the corresponding open font licenses in `fonts/`.
 
 | Project | Live | Code |
 |---|---|---|

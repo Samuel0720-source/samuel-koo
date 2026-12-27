@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,9 +26,16 @@
     <symbol id="gh-mark" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.540 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.010.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.020.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   </svg>
 
+  <aside class="seeking" aria-label="Availability">
+    <div class="container seeking-inner">
+      <p><span class="seeking-dot" aria-hidden="true"></span>Available for a Summer 2027 co-op · Software, data &amp; machine learning</p>
+      <a href="mailto:s2koo@uwaterloo.ca">s2koo@uwaterloo.ca</a>
+    </div>
+  </aside>
+
   <header class="nav">
     <div class="container nav-inner">
-      <a class="wordmark" href="#top"><img src="favicon.svg" alt="" width="36" height="36">Samuel Koo</a>
+      <a class="wordmark" href="#top">Samuel Koo</a>
       <button class="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav aria-label="Main" id="navigation">
         <ol class="nav-list">
@@ -36,7 +43,7 @@
           <li class="tone-2"><a href="#awards"><span class="nav-num">02</span><span class="nav-label">Awards</span></a></li>
           <li class="tone-3"><a href="#experience"><span class="nav-num">03</span><span class="nav-label">Experience</span></a></li>
           <li class="tone-4"><a href="#toolkit"><span class="nav-num">04</span><span class="nav-label">Toolkit</span></a></li>
-          <li class="tone-5"><a href="#links"><span class="nav-num">05</span><span class="nav-label">Contact <span aria-hidden="true">↗</span></span></a></li>
+          <li class="tone-5"><a href="#links"><span class="nav-num">05</span><span class="nav-label">Contact</span></a></li>
         </ol>
       </nav>
     </div>
@@ -45,12 +52,11 @@
   <main id="top">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="availability">Open to Summer 2027 co-op roles</p>
-        <h1 id="hero-title">Hi, I’m<br>Samuel Koo<span>.</span></h1>
-        <p class="lead">I’m a Biomedical Engineering student at the <strong>University of Waterloo</strong>. I use software and machine learning to build product search engines and tools that measure hand movement.</p>
+        <h1 id="hero-title">Hi, I’m Samuel Koo.</h1>
+        <p class="lead">I study Biomedical Engineering at the University of Waterloo. I build search engines and medical devices, from a product finder to a 3D-printed grip sensor.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost" href="Samuel_Koo_Resume.pdf" data-resume>Résumé <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="#projects">See the projects</a>
+          <a class="btn btn-ghost" href="Samuel_Koo_Resume.pdf" data-resume>Résumé (PDF)</a>
         </div>
         <div class="social">
           <a href="https://github.com/Samuel0720-source"><svg aria-hidden="true"><use href="#gh-mark"/></svg>GitHub</a>
@@ -58,21 +64,11 @@
           <a href="mailto:s2koo@uwaterloo.ca"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="3.5" width="17" height="13" rx="2"/><path d="m2 5 8 6 8-6"/></g></svg>Email</a>
         </div>
       </div>
-      <div class="arcade">
-        <button class="desk" type="button" aria-controls="racetrack" aria-expanded="false" disabled>
-          <img src="images/desk.svg" width="610" height="460" alt="A retro computer with a racing game on the screen">
-          <span class="scribble">Play a lap! <svg aria-hidden="true" viewBox="0 0 69 42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M64 4Q50 42 5 30m13-8L5 30l12 9"/></svg></span>
-        </button>
-        <div id="racetrack" hidden>
-          <button class="desk-back" type="button">← Back to my desk</button>
       <figure class="route" aria-labelledby="route-hint">
-        <div class="hud" aria-hidden="true" hidden>
-          <span class="hud-cell"><span class="hud-key">Lap</span> <span class="hud-val num" data-hud="lap"></span></span>
-          <span class="hud-cell"><span class="hud-key">Best lap</span> <span class="hud-val num" data-hud="best"></span></span>
-          <span class="hud-cell"><span class="hud-key">Speed</span> <span class="hud-val num" data-hud="speed"></span></span>
-        </div>
-        <svg class="route-svg" viewBox="-90 0 830 520" role="group" aria-label="Race track map of this site. Each gate is a checkpoint you can open." tabindex="0">
+        <div class="track-map">
+        <svg id="circuit" class="route-svg" aria-describedby="drive-help" viewBox="-70 0 860 520" role="group" aria-label="Race track map of this site. Each gate is a checkpoint you can open." tabindex="0">
           <defs><path id="track" d="M110 300 C 92 160 210 70 330 104 C 430 132 528 96 540 214 C 552 318 446 334 396 384 C 340 440 238 486 160 440 C 112 412 116 356 110 300 Z"/></defs>
+          <use href="#track" class="track-shadow"/>
           <use href="#track" class="track-curb-base"/>
           <use href="#track" class="track-curb"/>
           <use href="#track" class="track-road"/>
@@ -93,34 +89,32 @@
             <circle class="car-helmet" cx="-3" cy="0" r="2.8"/>
           </g>
         </svg>
-        <button type="button" class="race-start" hidden><span class="race-start-label">Play the 3D race</span><span class="race-start-sub">Lap times, five checkpoints</span></button>
-        <figcaption id="route-hint" class="route-hint"><span class="route-status" aria-live="polite">Drag the car along the road, or click the track and drive with the arrow keys.</span></figcaption>
-      </figure>
+          <button type="button" class="race-start" hidden><span class="race-start-label">Play 3D race</span></button>
         </div>
-      </div>
+        <div class="hud" aria-hidden="true" hidden>
+          <span class="hud-cell"><span class="hud-key">Lap</span> <span class="hud-val num" data-hud="lap"></span></span>
+          <span class="hud-cell"><span class="hud-key">Best lap</span> <span class="hud-val num" data-hud="best"></span></span>
+          <span class="hud-cell"><span class="hud-key">Speed</span> <span class="hud-val num" data-hud="speed"></span></span>
+        </div>
+        <figcaption id="route-hint" class="route-hint">
+          <span id="drive-help">Drag the car or use <kbd>←</kbd> <kbd>→</kbd> to drive. Press <kbd>Enter</kbd> to open the highlighted section.</span>
+          <span class="route-status visually-hidden" aria-live="polite"></span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="container" aria-label="Project highlights">
       <div class="highlights">
-        <a href="#clearcart">
-          <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="23" cy="22" r="17" fill="#94c7f4"/><circle cx="23" cy="22" r="11" fill="#f9f8f2"/><path d="m34 35 5 5m-1 1 4-4 11 11-5 5Z" fill="#599ce2"/><path d="M17 22q1-5 6-6" fill="none"/></svg>
-          <span><strong>3,729 listings</strong>ClearCart checks keyboards and mice against your budget.</span>
-        </a>
-        <a href="#nephron">
-          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M15 11H4Q4 29 21 28M41 11H52Q52 29 35 28" fill="none"/><path d="M13 6h30Q42 30 31 32v7l6 5H19l6-5v-7Q14 30 13 6Z" fill="#ffca57"/><path d="m28 11 2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1Z" fill="#fff9d6" stroke-width="1.6"/><path d="M15 44h26v7H15Z" fill="#f4974d"/></svg>
-          <span><strong>1st place</strong>Bioengineering at the Waterloo Engineering Competition.</span>
-        </a>
-        <a href="#resiliguard">
-          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M23 3h10v5H23zm5 6v5m13 2 5-5" fill="#a2ce9b"/><circle cx="28" cy="32" r="20" fill="#92d0a4"/><circle cx="28" cy="32" r="14" fill="#fffdf3"/><path d="M28 21v11l8 4" fill="none"/><circle cx="28" cy="32" r="2" fill="#23342e"/></svg>
-          <span><strong>21 seconds</strong>ResiliGuard caught a failing server that passed its health check.</span>
-        </a>
+        <a href="#clearcart"><span>ClearCart</span><strong>3,729 listings</strong>Search keyboards and mice by price and connection.</a>
+        <a href="#nephron"><span>NEPHRON</span><strong>1st place</strong>Bioengineering, Waterloo Engineering Competition 2026.</a>
+        <a href="#resiliguard"><span>ResiliGuard</span><strong>21 seconds</strong>Time to detect a failing server that passed its health check.</a>
       </div>
     </section>
 
     <section id="projects" class="section container tone-1" aria-labelledby="projects-title">
       <div class="section-head">
         <span class="cp" aria-hidden="true">01</span>
-        <h2 id="projects-title">Selected projects</h2>
+        <h2 id="projects-title">Projects</h2>
       </div>
 
       <div class="project-controls" hidden>
@@ -140,10 +134,11 @@
         </label>
       </div>
       <p id="no-results" hidden>No projects match this search. <button type="button">Show all projects</button></p>
+      <nav hidden class="project-index" aria-label="Project list"><ul></ul></nav>
       <div class="works">
       <article class="work tone-5" id="clearcart" data-topics="sw" aria-labelledby="clearcart-title">
         <a href="https://clearcart-beta.vercel.app/" class="work-media work-shot" data-slot="clearcart" data-alt="ClearCart's search page">
-          <img src="images/screens/clearcart.jpg" alt="Try ClearCart’s price and Bluetooth search on a catalog of mice" width="1440" height="900" loading="lazy">
+          <img src="images/screens/clearcart.jpg" alt="Try ClearCart’s price and Bluetooth search on a catalog of mice" width="1440" height="828" loading="lazy">
         </a>
         <div class="work-text">
           <h3 id="clearcart-title">ClearCart</h3>
