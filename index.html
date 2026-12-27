@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Koo | Biomedical Engineering, Waterloo</title>
-  <meta name="description" content="Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo, seeking a Summer 2027 co-op in data, software or medical devices. Five projects, each with its test result.">
+  <meta name="description" content="Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo, seeking a Summer 2027 co-op in data, software or medical devices. Seven projects with their numbers: search, server reliability, camera and sensor tools.">
   <meta property="og:title" content="Samuel Koo · Biomedical Engineering, Waterloo">
   <meta property="og:description" content="I build medical and data tools, then test them. WEC 2026 Bioengineering winner, looking for a Summer 2027 co-op.">
   <meta property="og:image" content="https://samuel-koo.vercel.app/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Samuel Koo, Biomedical Engineering at Waterloo: 1st at WEC 2026 Bioengineering, atrazine removal cut 95% in a 2,000-season model, 0 of 68 false alarms in a hand-checker pilot">
+  <meta property="og:image:alt" content="Samuel Koo, Biomedical Engineering at Waterloo: 1st at WEC 2026 Bioengineering, product search scoring made 60x faster, 120,000 simulated A/B tests">
   <meta property="og:url" content="https://samuel-koo.vercel.app/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -53,18 +53,20 @@
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">I build medical and data tools, then&nbsp;test&nbsp;them.</h1>
-        <p class="lead" data-for="bio">Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo.</p>
-        <p class="lead" data-for="sw" hidden>Samuel Koo, Waterloo BME. I write the software that tests things.</p>
+        <p class="lead" data-for="all">Samuel Koo, first-year Biomedical Engineering student at the University of Waterloo.</p>
+        <p class="lead" data-for="bio" hidden>Samuel Koo, Waterloo BME. I build camera, sensor and simulation tools for health and water.</p>
+        <p class="lead" data-for="sw" hidden>Samuel Koo, Waterloo BME. I build search, real-time and monitoring software, then measure it.</p>
         <p class="lead" data-for="mech" hidden>Samuel Koo, Waterloo BME, on the Biotron mechanical sub-team.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">See the projects</a>
-          <a class="btn btn-ghost" href="Samuel_Koo_Resume.pdf">Résumé (PDF)</a>
+          <a class="btn btn-ghost" href="Samuel_Koo_Resume.pdf" data-resume>Résumé (PDF)</a>
         </div>
         <a class="gh-link" href="https://github.com/Samuel0720-source"><svg class="gh-icon" aria-hidden="true"><use href="#gh-mark"/></svg><span>github.com/Samuel0720-source</span></a>
         <div class="lens" data-lens-bar hidden>
           <p class="lens-label" id="lens-label">Show my work as</p>
           <div class="lens-buttons" role="group" aria-labelledby="lens-label">
-            <button type="button" class="topic-bio" value="bio" aria-pressed="true">Bio &amp; medical</button>
+            <button type="button" class="topic-all" value="all" aria-pressed="true">All</button>
+            <button type="button" class="topic-bio" value="bio" aria-pressed="false">Bio &amp; medical</button>
             <button type="button" class="topic-sw" value="sw" aria-pressed="false">Software &amp; data</button>
             <button type="button" class="topic-mech" value="mech" aria-pressed="false">Hardware</button>
           </div>
@@ -107,11 +109,43 @@
 
     <section class="board container" aria-label="Results at a glance">
       <ul class="board-grid" data-sort>
-        <li class="tile tone-2" data-topics="bio"><span class="tile-big">1st</span> <span class="tile-note">Bioengineering, Waterloo Engineering Competition 2026</span></li>
-        <li class="tile tone-3" data-topics="bio sw"><span class="tile-big num">94%</span> <span class="tile-note">of atrazine removed per season by the filter my digital twin manages, over 200 simulated storm seasons</span></li>
-        <li class="tile tone-5" data-topics="bio sw"><span class="tile-big num">0/68</span> <span class="tile-note">smooth fists wrongly flagged in the hand checker’s pilot</span></li>
-        <li class="tile tone-4" data-topics="sw"><span class="tile-big num">−47%</span> <span class="tile-note">errors with my AI server check on vs off, in an A/B test of 5 real runs each (p = 0.008)</span></li>
+        <li class="tile tone-1" data-topics="sw"><span class="tile-big num">60x</span> <span class="tile-note">faster keyword scoring in ClearCart with an inverted index, with all 111,870 scores unchanged</span></li>
+        <li class="tile tone-5" data-topics="sw"><span class="tile-big num">120,000</span> <span class="tile-note">simulated A/A and A/B tests, to see how often checking early gives a false win</span></li>
+        <li class="tile tone-4" data-topics="sw"><span class="tile-big num">−47%</span> <span class="tile-note">server errors with my early-warning alerts on, in an A/B test of 10 real runs (p = 0.008)</span></li>
+        <li class="tile tone-3" data-topics="bio sw"><span class="tile-big num">10,000</span> <span class="tile-note">simulated patients, which exposed two bugs and raised trigger finger detection from 85.6% to 96.2%</span></li>
+        <li class="tile tone-4" data-topics="bio sw"><span class="tile-big num">94%</span> <span class="tile-note">of atrazine removed per season by the filter my digital twin manages, over 200 simulated seasons</span></li>
+        <li class="tile tone-2" data-topics="bio"><span class="tile-big num">1st</span> <span class="tile-note">Bioengineering, Waterloo Engineering Competition 2026</span></li>
       </ul>
+    </section>
+
+    <section class="method container" aria-labelledby="method-title">
+      <h2 id="method-title" class="method-title">Algorithms, simulation and AI in these projects</h2>
+      <div class="method-grid">
+        <div class="tone-1">
+          <h3>Data structures and algorithms</h3>
+          <ul class="points">
+            <li>Inverted index with hash-mapped posting lists: BM25 scoring went from 5.1 to <b>0.09 ms</b> in ClearCart</li>
+            <li>Reciprocal rank fusion joins keyword and vector results, then a cross-encoder reranks the <b>top 50</b></li>
+            <li>Row locks and revision numbers stop two players’ moves from colliding in Duri’s <b>92</b> database functions</li>
+          </ul>
+        </div>
+        <div class="tone-3">
+          <h3>Simulation</h3>
+          <ul class="points">
+            <li><b>120,000</b> A/A and A/B tests: checking early raised false wins from 5.2% to 14.6%, and a Bonferroni correction cut them to 3.2%</li>
+            <li><b>10,000</b> simulated patients exposed two bugs in the hand checker, which I fixed</li>
+            <li><b>200</b> storm seasons of 183 days each to choose when NEPHRON holds water and changes carbon</li>
+          </ul>
+        </div>
+        <div class="tone-5">
+          <h3>AI, and how I check it</h3>
+          <ul class="points">
+            <li>A language model graded <b>839</b> query and product pairs, and I checked <b>110</b> AI-written labels by hand</li>
+            <li>Claude Code and Codex write code under my written repo rules, and <b>141</b> automated tests decide what passes</li>
+            <li>Gemini explains results in the hand checker, while fixed rules, not the AI, handle urgent symptoms</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="projects" class="section container tone-1" aria-labelledby="projects-title">
@@ -121,121 +155,151 @@
       </div>
 
       <div class="works" data-sort>
-      <article class="work tone-3" data-topics="bio sw">
+      <article class="work tone-5" id="clearcart" data-topics="sw" aria-labelledby="clearcart-title">
+        <div class="work-media work-shot" data-slot="clearcart" data-alt="ClearCart's search page">
+          <img src="images/screens/clearcart.jpg" alt="ClearCart’s search page: for “Bluetooth mouse under $25”, 170 of 1,215 mice meet everything, 394 break a requirement and 651 don’t say" width="1440" height="828" loading="lazy">
+        </div>
+        <div class="work-text">
+          <h3 id="clearcart-title">ClearCart: Hybrid Product Search Engine</h3>
+          <p class="work-tag">Personal project, 3,729 Amazon keyboard and mouse listings</p>
+          <ul class="topics"><li class="topic-sw">Software &amp; data</li></ul>
+          <p class="why">Search for a “Bluetooth mouse under $25” and a normal ranking still shows you a $25.99 one.</p>
+          <ul class="points">
+            <li>Built an inverted index with hash-mapped posting lists that scores BM25 <b>60x</b> faster, with all 111,870 scores unchanged</li>
+            <li>Merged keyword and vector results with reciprocal rank fusion, then reranked the top 50 with a cross-encoder behind FastAPI</li>
+            <li>Cut wrong-price results from <b>45 to 0</b> and LLM-flagged violations from <b>93 to 48</b> in 190 results for 19 synthetic queries. The cost: relevance (nDCG@10) fell from 0.870 to 0.750 over all 30</li>
+            <li>Simulated <b>120,000</b> A/A and A/B tests: checking early raised false positives from 5.2% to 14.6%, and Bonferroni cut them to 3.2%</li>
+            <li>Directed Claude Code and Codex with written repo rules, behind <b>141</b> automated tests in CI</li>
+          </ul>
+          <p class="stack">Python, FastAPI, BM25, MiniLM, FAISS, JavaScript</p>
+          <p class="work-links"><a class="text-link" href="https://clearcart-beta.vercel.app">Live demo</a><a class="text-link" href="https://clearcart-beta.vercel.app/compare?q=Bluetooth%20mouse%20under%20%2425">Compare the rankings</a><a class="text-link" href="https://clearcart-beta.vercel.app/about#results">Test results</a></p>
+        </div>
+      </article>
+
+      <article class="work tone-1" id="resiliguard" data-topics="sw" aria-labelledby="resiliguard-title">
+        <div class="work-media work-figure">
+          <p class="figure-big num">1.2% <span role="img" aria-label="to">→</span> 0.4%</p>
+          <p class="figure-note">Failed requests during faults, with no protection and with automatic recovery plus early warnings. A crashed server is back to full traffic in 14 s.</p>
+        </div>
+        <div class="work-text">
+          <h3 id="resiliguard-title">ResiliGuard: Self-Healing Server Platform</h3>
+          <p class="work-tag">Team of 3. My part: monitoring, load tests, early warnings and the experiment</p>
+          <ul class="topics"><li class="topic-sw">Software &amp; data</li></ul>
+          <p class="why">A server can fail 30% of requests and still pass its health check.</p>
+          <ul class="points">
+            <li>Co-built a self-healing 3-server platform that cut failed requests from <b>1.2% to 0.4%</b> and spike p99 latency by <b>65%</b></li>
+            <li>Flagged a server failing 30% of requests in <b>21 seconds</b> with z-scores on Prometheus metrics while its health check still passed</li>
+            <li>Ran a 10-run A/B test under load: the alerts alone cut errors by <b>47%</b>, from 1.93% to 1.02% (permutation p = 0.008)</li>
+            <li>Traced refused requests to a shared gateway limit and gave each server its own, cutting wrong refusals from <b>9.2% to 3.3%</b></li>
+          </ul>
+          <p class="stack">Python, FastAPI, Docker, Prometheus, Grafana, Locust</p>
+          <p class="work-links"><a class="text-link" href="https://andrewoh077.github.io/Software-project/">Live demo</a><a class="text-link" href="https://github.com/AndrewOh077/Software-project">Team repo on GitHub</a><a class="text-link" href="https://github.com/AndrewOh077/Software-project/blob/main/docs/technical-report.md">Technical report</a></p>
+        </div>
+      </article>
+
+      <article class="work tone-3" id="hand-checker" data-topics="bio sw" aria-labelledby="hand-checker-title">
+        <div class="work-media work-shot" data-slot="finger-color" data-alt="The hand-symptom checker's start screen">
+          <img src="images/screens/finger-color.jpg" alt="The hand-symptom checker’s start screen, with Raynaud’s, trigger finger and carpal tunnel checks" width="1440" height="900" loading="lazy">
+        </div>
+        <div class="work-text">
+          <h3 id="hand-checker-title">Camera-Based Hand Symptom Checker</h3>
+          <p class="work-tag">Personal project, piloted with 3 people</p>
+          <ul class="topics"><li class="topic-bio">Bio &amp; medical</li><li class="topic-sw">Software &amp; data</li></ul>
+          <p class="why">Raynaud’s, trigger finger and carpal tunnel are hard to describe in a short appointment.</p>
+          <ul class="points">
+            <li>Developed a mobile web app that tracks finger motion and skin color to recommend one of 5 care levels</li>
+            <li>Detected <b>96.2%</b> of trigger finger cases in 10,000 simulated users, up from 85.6%, with no false color alerts in 3,200 simulated healthy hands</li>
+            <li>Trained XGBoost on CIELAB color features, raising blue-phase detection from <b>36% to 100%</b> on the darkest simulated skin tone</li>
+            <li>Measured a <b>+0.5°</b> finger angle bias against a goniometer in the pilot and cut false thumb catches from 6 to 2</li>
+            <li>Put the Gemini assistant behind fixed urgent-symptom rules, an action allowlist and rate limits</li>
+          </ul>
+          <p class="stack">JavaScript, MediaPipe, Python, XGBoost, Gemini API</p>
+          <p class="work-links"><a class="text-link" href="https://finger-color.vercel.app">Live demo</a><a class="text-link" href="https://github.com/Samuel0720-source/finger-color">Code on GitHub</a><a class="text-link" href="reports/Camera_Hand_Symptom_Checker_Pilot_Validation_Report_2026.pdf">Pilot report (PDF)</a></p>
+        </div>
+      </article>
+
+      <article class="work tone-4" id="nephron" data-topics="bio sw" aria-labelledby="nephron-title">
         <figure class="work-media work-shot work-loop">
           <video src="images/nephron-twin.mp4" poster="images/nephron-twin.jpg" width="960" height="540" muted loop playsinline preload="none"></video>
           <button type="button" class="loop-toggle" hidden>Play the loop</button>
           <figcaption class="visually-hidden">One simulated year of the NEPHRON unit: sensors in the inlet box, woodchip trench, carbon box and outlet report to the digital twin, which tells the farmer when to hold water and when to swap carbon cartridges; a surface inlet sends field runoff into the same filter</figcaption>
         </figure>
         <div class="work-text">
-          <h3>NEPHRON</h3>
+          <h3 id="nephron-title">NEPHRON: Digital Twin for a Farm Drainage Filter</h3>
           <p class="work-tag">1st place at WEC 2026, team of 2</p>
           <ul class="topics"><li class="topic-bio">Bio &amp; medical</li><li class="topic-sw">Software &amp; data</li></ul>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>Atrazine from a farm drain reaches a Quebec drinking-water river.</dd></div>
-            <div><dt>My part</dt><dd>The Python digital twin and its Monte Carlo model of storms.</dd></div>
-            <div><dt>Result</dt><dd>Over 200 simulated storm seasons, five design changes tested one at a time lifted removal at the unit from 83% to 94%, and letting the twin time the cartridge swaps beat a fixed calendar (94% vs 89%).</dd></div>
-          </dl>
+          <p class="why">Atrazine, a weed killer, runs from farm drains into a Quebec drinking-water river.</p>
+          <ul class="points">
+            <li>Co-designed a gravity-fed filter with a woodchip trench and a 3-stage carbon bed</li>
+            <li>Built the digital twin: 183-day Monte Carlo seasons of storm flow and carbon saturation that show when to store water</li>
+            <li>Timed carbon changes from saturation estimates, raising removal at the unit from <b>89% to 94%</b> over 200 simulated seasons</li>
+            <li>Estimated <b>47%</b> less atrazine in the river at CAD 750 per hectare per year, or 67% with buffer strips</li>
+          </ul>
           <div class="meters" role="img" aria-label="Atrazine removed at the unit per season, median of 200 simulated seasons: 83% for the submitted design with the twin, 89% for the final design on a fixed calendar, 94% for the final design with the twin.">
             <div class="meter"><span class="meter-label">Submitted, twin</span><span class="meter-track"><span class="meter-fill is-quiet" data-v="83"></span></span><span class="meter-val num">83%</span></div>
             <div class="meter"><span class="meter-label">Final, calendar</span><span class="meter-track"><span class="meter-fill is-quiet" data-v="89"></span></span><span class="meter-val num">89%</span></div>
             <div class="meter"><span class="meter-label">Final, twin</span><span class="meter-track"><span class="meter-fill" data-v="94"></span></span><span class="meter-val num">94%</span></div>
-            <p class="meter-key">Removal at the unit, median of 200 seasons. In the river: 47% less atrazine, 67% with buffer strips, because tile drains carry about half of it.</p>
+            <p class="meter-key">Removal at the unit, median of 200 seasons.</p>
           </div>
           <p class="stack">Python, NumPy, Matplotlib</p>
-          <p class="work-links"><a class="text-link" href="https://github.com/Samuel0720-source/Nephron">Code on GitHub</a><a class="text-link" href="NEPHRON_WEC_2026_Report.pdf">Competition report (PDF)</a></p>
+          <p class="work-links"><a class="text-link" href="images/nephron-twin.mp4">Video demo</a><a class="text-link" href="https://github.com/Samuel0720-source/Nephron">Code on GitHub</a><a class="text-link" href="NEPHRON_WEC_2026_Report.pdf">Competition report (PDF)</a></p>
         </div>
       </article>
 
-      <article class="work work-flip tone-5" data-topics="bio sw">
-        <div class="work-media work-shot" data-slot="finger-color" data-alt="The hand-symptom checker's start screen">
-          <img src="images/screens/finger-color.jpg" alt="The hand-symptom checker’s start screen, with Raynaud’s, trigger finger and carpal tunnel checks" width="1440" height="900" loading="lazy">
-        </div>
-        <div class="work-text">
-          <h3>Camera hand-symptom checker</h3>
-          <p class="work-tag">Solo project, piloted with 3 people</p>
-          <ul class="topics"><li class="topic-bio">Bio &amp; medical</li><li class="topic-sw">Software &amp; data</li></ul>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>Three hand conditions are hard to describe in a short appointment.</dd></div>
-            <div><dt>My part</dt><dd>A camera app with guided self-tests and a Gemini assistant behind urgent-symptom triage and rate limits. I wrote the pass/fail rules before collecting data.</dd></div>
-            <div><dt>Result</dt><dd>0 of 68 smooth fists falsely flagged in a 3-person pilot. On 10,000 held-out simulated patients, a trained XGBoost model caught the blue phase on the darkest skin 100% of the time, against 36% for the rule. The same 10,000-person run exposed two bugs I fixed: thumb catches went from 85.6% to 96.2% seen, and false color changes in healthy people from 5.5% to 0%.</dd></div>
-          </dl>
-          <p class="stack">JavaScript, MediaPipe, Chart.js, Python, XGBoost, Gemini API</p>
-          <p class="work-links"><a class="text-link" href="https://finger-color.vercel.app">Try it live</a><a class="text-link" href="https://github.com/Samuel0720-source/finger-color">Code on GitHub</a><a class="text-link" href="reports/Camera_Hand_Symptom_Checker_Pilot_Validation_Report_2026.pdf">Pilot report (PDF)</a></p>
-        </div>
-      </article>
-
-      <article class="work tone-4" data-topics="bio mech sw">
+      <article class="work tone-2" id="grip" data-topics="bio mech sw" aria-labelledby="grip-title">
         <div class="work-media work-shot" data-slot="gripcheck" data-alt="Grip dynamometer app home screen">
           <img src="images/screens/gripcheck.jpg" alt="Grip dynamometer app home screen with the 3D model of the printed v4.2 Jamar-style dynamometer" width="1440" height="900" loading="lazy">
         </div>
         <div class="work-text">
-          <h3>Grip dynamometer</h3>
-          <p class="work-tag">Team project, calibration in progress</p>
+          <h3 id="grip-title">Low-Cost 3D-Printed Grip Dynamometer</h3>
+          <p class="work-tag">Team of 2, device calibration in progress</p>
           <ul class="topics"><li class="topic-bio">Bio &amp; medical</li><li class="topic-mech">Hardware</li><li class="topic-sw">Software &amp; data</li></ul>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>A grip test usually reports one peak number, not the force curve.</dd></div>
-            <div><dt>My part</dt><dd>Test software: 5 force-time metrics against published norms, and a bad-trial check.</dd></div>
-            <div><dt>Result</dt><dd>The bad-trial check scored 0.991 macro-F1 against 0.918 for hand-tuned rules, on simulated sessions from 1,000 people. Over 10,000 simulated trials, interpolating the force onset cut rate-of-force error from 5.5% to 2.4%, and a digital twin of the calibration (10,000 virtual sessions) showed weighing the plates cuts check-load error from 4.4% to 0.3%.</dd></div>
-          </dl>
-          <p class="stack">Python, Flask, Arduino, scikit-learn, SciPy</p>
-          <p class="work-links"><a class="text-link" href="https://gripcheck.vercel.app">Try it live</a><a class="text-link" href="https://github.com/nxtkim-1/hand-dynamometer">Team repo on GitHub</a><a class="text-link" href="reports/Grip_Dynamometer_Design_and_Verification_Report_2026.pdf">Design and verification report (PDF)</a></p>
+          <p class="why">A grip test usually reports one peak number, not how the force builds up.</p>
+          <ul class="points">
+            <li>Wrote the Flask app that streams a 100 kg load cell and scores five force-time metrics against published norms</li>
+            <li>Interpolated force onset between samples, cutting rate-of-force error from <b>5.4% to 2.5%</b> in 2,000 simulated trials at 50 Hz</li>
+            <li>Trained a random forest to flag unreliable trials: <b>0.99</b> macro-F1 versus 0.92 for rules on 1,000 simulated users</li>
+            <li>Covered metrics, filters and the full test protocol with <b>102</b> pytest tests, including a simulated Arduino data stream</li>
+          </ul>
+          <p class="stack">Python, Flask, Arduino, SciPy, scikit-learn, pytest</p>
+          <p class="work-links"><a class="text-link" href="https://gripcheck.vercel.app">Live demo</a><a class="text-link" href="https://github.com/nxtkim-1/hand-dynamometer">Team repo on GitHub</a><a class="text-link" href="reports/Grip_Dynamometer_Design_and_Verification_Report_2026.pdf">Design and verification report (PDF)</a></p>
         </div>
       </article>
 
-      <article class="work work-flip tone-1" data-topics="sw">
-        <div class="work-media work-figure">
-          <p class="figure-big num">1.2% <span role="img" aria-label="to">→</span> 0.4%</p>
-          <p class="figure-note">Failed requests during faults, with no protection and with rules + AI. A crashed server is back to full traffic in 14 s.</p>
-        </div>
-        <div class="work-text">
-          <h3>ResiliGuard</h3>
-          <p class="work-tag">Team of 3</p>
-          <ul class="topics"><li class="topic-sw">Software &amp; data</li></ul>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>A server can fail 30% of requests and still pass its health check.</dd></div>
-            <div><dt>My part</dt><dd>Monitoring, 5 load-test scenarios, an AI early-warning model and the three-mode experiment, plus fixes for the two gateway bugs it exposed.</dd></div>
-            <div><dt>Result</dt><dd>The AI flagged that server in about 20 s with 0 false alarms; the health check never did. In a live A/B test (5 real runs each) it cut errors from 1.93% to 1.02% (p = 0.008), and 10,000 simulated A/A tests confirmed the test's false-positive rate is 4.2%. The gateway fixes cut wrongly rejected requests from 9.2% to 3.3%.</dd></div>
-          </dl>
-          <p class="stack">Python, Prometheus, Grafana, Locust, Docker, scikit-learn, SciPy</p>
-          <p class="work-links"><a class="text-link" href="https://andrewoh077.github.io/Software-project/">Live demo: replay and simulator</a> <a class="text-link" href="https://github.com/AndrewOh077/Software-project/blob/main/docs/technical-report.md">Technical report</a> <a class="text-link" href="https://github.com/AndrewOh077/Software-project">Team repo on GitHub</a></p>
-        </div>
-      </article>
-
-      <article class="work tone-2" data-topics="sw">
+      <article class="work tone-5" id="duri" data-topics="sw" aria-labelledby="duri-title">
         <div class="work-media work-shot" data-slot="duri" data-alt="Duri's home screen">
           <img src="images/screens/duri-chrome-starter.jpg" alt="Duri’s home screen, an illustrated post office for couples" width="1440" height="600" loading="lazy">
         </div>
         <div class="work-text">
-          <h3>Duri</h3>
+          <h3 id="duri-title">Duri: Real-Time App for Two</h3>
           <p class="work-tag">Personal project, live on the Chrome Web Store</p>
           <ul class="topics"><li class="topic-sw">Software &amp; data</li></ul>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>A couples’ game is only fun if you can’t see your partner’s answer early.</dd></div>
-            <div><dt>My part</dt><dd>Website, PWA and Chrome extension from one Next.js codebase, with eight real-time games.</dd></div>
-            <div><dt>Result</dt><dd>Published publicly on the Chrome Web Store after Google’s review. Game rules run inside the database (92 secured functions), so hidden cards never reach the other browser; mini golf physics matches in SQL and TypeScript across 270 shots.</dd></div>
-          </dl>
-          <p class="stack">Next.js, TypeScript, Supabase, WebRTC, Playwright</p>
-          <p class="work-links"><a class="text-link" href="https://chromewebstore.google.com/detail/dllhkafaljfljgmepejpbkinkcifccak">Get it on the Chrome Web Store</a><a class="text-link" href="https://duri-chrome-starter.vercel.app">Visit Duri</a><a class="text-link" href="https://github.com/Samuel0720-source/duri-chrome-starter">Code on GitHub</a></p>
+          <p class="why">A couples’ game is only fun if you can’t see your partner’s answer early.</p>
+          <ul class="points">
+            <li>Shipped a website, PWA and Chrome extension from one TypeScript codebase, with calls and eight live games</li>
+            <li>Prevented race conditions with row locks and revision numbers inside <b>92</b> secured Postgres functions that hold all game rules</li>
+            <li>Cut popup token requests by <b>90%</b>, from 475 to 49 ms, by verifying JWTs locally instead of calling the auth server</li>
+            <li>Wrote one golf physics simulation in SQL and TypeScript that matches on <b>270</b> test shots, with 109 unit and database tests in CI</li>
+          </ul>
+          <p class="stack">Next.js, TypeScript, PostgreSQL, Supabase, WebRTC, Playwright</p>
+          <p class="work-links"><a class="text-link" href="https://duri-chrome-starter.vercel.app">Live demo</a><a class="text-link" href="https://github.com/Samuel0720-source/duri-chrome-starter">Code on GitHub</a><a class="text-link" href="https://chromewebstore.google.com/detail/dllhkafaljfljgmepejpbkinkcifccak">Chrome Web Store</a></p>
         </div>
       </article>
 
-      <article class="work work-flip tone-4" data-topics="mech bio">
+      <article class="work tone-2" id="biotron" data-topics="mech bio" aria-labelledby="biotron-title">
         <div class="work-media work-figure">
           <p class="figure-big num">2 parts</p>
           <p class="figure-note">For the knee cycloidal drive: a ø40 mm steel spacer and a ø155 mm aluminum plate, 2 of each.</p>
         </div>
         <div class="work-text">
-          <h3>Biotron: knee cycloidal parts</h3>
-          <p class="work-tag">Design team, mechanical sub-team, CAD not public</p>
+          <h3 id="biotron-title">Biotron: Cycloidal Knee Drive Parts</h3>
+          <p class="work-tag">Design team, Exo Mechanical Subteam, CAD not public</p>
           <ul class="topics"><li class="topic-mech">Hardware</li></ul>
-          <dl class="facts">
-            <div><dt>My part</dt><dd><ul class="points">
-              <li>Knee input shaft spacer (Mk1_KC003): ø40.00 × 19.05 mm (3/4″), hot-rolled steel, qty 2</li>
-              <li>Cycloidal spacer plate (Mk1_KC001): ø155.00 × 3.18 mm (1/8″), 6061 aluminum, qty 2</li>
-              <li>A manufacturing and workholding plan for each: waterjet-cut by EMS, then holes tapped on a mill, drill press or by hand in a vise</li>
-            </ul></dd></div>
-          </dl>
+          <ul class="points">
+            <li>Designed a <b>40 mm</b> diameter, 19.05 mm thick steel shaft spacer for an exoskeleton’s cycloidal knee drive</li>
+            <li>Modeled the matching <b>155 mm</b> spacer plate for waterjet cutting from a 3.18 mm sheet of 6061 aluminum alloy</li>
+            <li>Documented stock dimensions, machining order and workholding for both, including clamp placement for tapping</li>
+          </ul>
           <p class="stack">SolidWorks</p>
         </div>
       </article>
@@ -276,8 +340,8 @@
         <h2 id="experience-title">Experience and leadership</h2>
       </div>
       <ul class="rows rows-time">
-        <li><span class="row-date num">2026</span><span class="row-main">Undergraduate Researcher, PhotoMedicine Labs (Prof. Parsin Haji Reza), University of Waterloo <span class="row-note">(learning PARS image analysis and laser beam checks)</span></span><span class="chip tone-2">Research</span></li>
-        <li><span class="row-date num">2026</span><span class="row-main">Biotron Design Team, mechanical sub-team <span class="row-note">(parts listed in Projects)</span></span><span class="chip tone-4">Design team</span></li>
+        <li><span class="row-date num">Oct 2026 to present</span><span class="row-main">Undergraduate Researcher, PhotoMedicine Labs (Prof. Parsin Haji Reza), University of Waterloo <span class="row-note">(lab training in PARS image analysis with Python and laser beam characterization)</span></span><span class="chip tone-2">Research</span></li>
+        <li><span class="row-date num">Sep 2026 to present</span><span class="row-main">Biotron Design Team, Exo Mechanical Subteam <span class="row-note">(<a href="#biotron">parts listed in Projects</a>)</span></span><span class="chip tone-4">Design team</span></li>
         <li><span class="row-date num">2025 to 2026</span><span class="row-main">Retail &amp; Customer Service Associate, Sandy’s Farm Market, Vancouver</span><span class="chip tone-1">Work</span></li>
         <li><span class="row-date num">2025 to 2026</span><span class="row-main">Hounds Mentoring leader in high school, mentoring Grade 8 students</span><span class="chip tone-5">Leadership</span></li>
         <li><span class="row-date num">2024 to 2026</span><span class="row-main">Korean Club leader in high school, a club averaging 70+ attendees</span><span class="chip tone-5">Leadership</span></li>
@@ -291,13 +355,14 @@
         <h2 id="toolkit-title">Toolkit</h2>
       </div>
       <div class="tools" data-sort>
-        <div class="tool-group tone-3" data-topics="bio sw"><h3>Data and ML</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>MediaPipe</li></ul></div>
-        <div class="tool-group tone-2" data-topics="mech bio"><h3>Hardware and CAD</h3><ul class="chips"><li>Load cells</li><li>IMUs</li><li>3D printing</li><li>SolidWorks</li><li>Fusion 360</li><li>Blender</li><li>KiCad</li></ul></div>
-        <div class="tool-group tone-1" data-topics="sw bio mech"><h3>Code</h3><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li></ul></div>
-        <div class="tool-group tone-4" data-topics="sw"><h3>Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Flask</li><li>Supabase</li><li>WebRTC</li></ul></div>
-        <div class="tool-group tone-5" data-topics="sw"><h3>Testing and ops</h3><ul class="chips"><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>pytest</li><li>Playwright</li></ul></div>
-        <div class="tool-group tone-1"><h3>Languages</h3><ul class="chips"><li>English</li><li>Korean</li></ul></div>
+        <div class="tool-group tone-1" data-topics="sw bio mech"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>JavaScript</li><li>TypeScript</li><li>SQL (PostgreSQL)</li><li>HTML</li><li>CSS</li></ul></div>
+        <div class="tool-group tone-5" data-topics="sw"><h3>AI and LLMs</h3><ul class="chips"><li>Claude Code</li><li>Codex</li><li>Gemini API</li><li>LLM-as-judge</li><li>Sentence Transformers</li><li>FAISS</li><li>Cross-encoder reranking</li></ul></div>
+        <div class="tool-group tone-3" data-topics="bio sw"><h3>Data and ML</h3><ul class="chips"><li>NumPy</li><li>pandas</li><li>SciPy</li><li>scikit-learn</li><li>PyTorch</li><li>XGBoost</li><li>MediaPipe</li><li>SimpleITK</li><li>Matplotlib</li><li>Excel</li></ul></div>
+        <div class="tool-group tone-4" data-topics="sw"><h3>Web and APIs</h3><ul class="chips"><li>FastAPI</li><li>Flask</li><li>React</li><li>Next.js</li><li>Vite</li><li>Supabase</li><li>WebRTC</li><li>PWA</li><li>Chrome Extensions</li><li>Vercel</li></ul></div>
+        <div class="tool-group tone-5" data-topics="sw"><h3>Tools and testing</h3><ul class="chips"><li>Git</li><li>Docker</li><li>GitHub Actions</li><li>Prometheus</li><li>Grafana</li><li>Locust</li><li>pytest</li><li>Playwright</li><li>A/B testing</li></ul></div>
+        <div class="tool-group tone-2" data-topics="mech bio"><h3>Hardware and CAD</h3><ul class="chips"><li>Arduino</li><li>HX711</li><li>Load cells</li><li>Strain gauges</li><li>SolidWorks</li><li>Onshape</li><li>Fusion 360</li><li>AutoCAD</li><li>KiCad</li><li>3D printing</li></ul></div>
       </div>
+      <p class="tools-note">I speak English and Korean fluently.</p>
     </section>
 
     <section id="links" class="section container tone-5" aria-labelledby="links-title">
@@ -315,7 +380,15 @@
       <ul class="link-grid">
         <li><a href="mailto:s2koo@uwaterloo.ca"><span class="link-name">Email</span><span class="link-url">s2koo@uwaterloo.ca</span></a></li>
         <li><a href="https://www.linkedin.com/in/samuel-koo-9a80b2435/"><span class="link-name">LinkedIn</span><span class="link-url">linkedin.com/in/<wbr>samuel-koo-9a80b2435</span></a></li>
-        <li><a href="Samuel_Koo_Resume.pdf"><span class="link-name">Résumé</span><span class="link-url">PDF</span></a></li>
+        <li><a href="Samuel_Koo_Resume.pdf"><span class="link-name">Résumé</span><span class="link-url">PDF, one page</span></a></li>
+      </ul>
+
+      <h3 class="index-title" id="resumes">Résumé for one kind of role (PDF)</h3>
+      <ul class="index">
+        <li><a href="Samuel_Koo_Resume_Software.pdf">Software</a><span class="index-meta">Algorithms, simulation, AI and real-time systems</span></li>
+        <li><a href="Samuel_Koo_Resume_Hardware.pdf">Hardware</a><span class="index-meta">Sensors, CAD and machining plans</span></li>
+        <li><a href="Samuel_Koo_Resume_Biotech.pdf">Biotech</a><span class="index-meta">Medical devices and health tools</span></li>
+        <li><a href="Samuel_Koo_Resume_Research.pdf">Research</a><span class="index-meta">Lab work, validation and statistics</span></li>
       </ul>
     </section>
   </main>
